@@ -3,70 +3,76 @@
 
 /* ============================================================
    ian — stylesheet
-   Light = warm paper. Dark = deep ink with a dawn-lit hero.
+   One palette, two polarities. Light = white page, black ink.
+   Dark = black page, white ink. Nothing in between is coloured:
+   every "accent" is a step on the same grey ramp, and topics are
+   told apart by the SHAPE of their mark, not by hue.
    ============================================================ */
 
 /* ---------------------------------------------------- tokens */
 :root {
+  color-scheme: light;
+
   /* surface */
-  --bg:        #f6f3ec;
-  --bg-tint-a: rgba(168, 67, 26, .055);
-  --bg-tint-b: rgba(31, 101, 132, .05);
-  --card:      #fffdf8;
-  --card-2:    #fbf8f1;
-  --ink:       #16140e;
-  --muted:     #6d675b;
-  --faint:     #978f80;
-  --hairline:  rgba(22, 20, 14, .11);
-  --hairline-2:rgba(22, 20, 14, .06);
-  --accent:    #a8431a;
-  --accent-soft: rgba(168, 67, 26, .12);
+  --bg:        #ffffff;
+  --bg-tint-a: rgba(0, 0, 0, .022);
+  --bg-tint-b: rgba(0, 0, 0, .016);
+  --card:      #ffffff;
+  --card-2:    #f7f7f7;
+  --ink:       #0b0b0b;
+  --muted:     #5a5a5a;
+  --faint:     #8c8c8c;
+  --hairline:  rgba(11, 11, 11, .16);
+  --hairline-2:rgba(11, 11, 11, .08);
+  --accent:    #0b0b0b;
+  --accent-soft: rgba(11, 11, 11, .07);
 
-  /* categories */
-  --c-current:  #1f6584;
-  --c-code:   #6244ad;
-  --c-markets: #1d7554;
-  --c-misc: #9b4f67;
+  /* topics — four steps of the same ramp; the dot's shape carries
+     the meaning, the value only separates them at a glance */
+  --c-current: #1f1f1f;
+  --c-markets: #454545;
+  --c-code:    #575757;
+  --c-misc:    #7b7b7b;
 
-  /* elevation */
-  --shadow-1: 0 1px 1px rgba(32, 26, 16, .04),
-              0 2px 6px -2px rgba(32, 26, 16, .06);
-  --shadow-2: 0 1px 1px rgba(32, 26, 16, .05),
-              0 10px 22px -12px rgba(32, 26, 16, .18),
-              0 32px 60px -40px rgba(32, 26, 16, .35);
+  /* elevation — neutral grey, no warm cast */
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, .035),
+              0 2px 6px -2px rgba(0, 0, 0, .06);
+  --shadow-2: 0 1px 1px rgba(0, 0, 0, .04),
+              0 10px 22px -12px rgba(0, 0, 0, .16),
+              0 32px 60px -40px rgba(0, 0, 0, .3);
 
-  /* hero */
-  --sky-0: #a3c2db;
-  --sky-1: #ccd4d8;
-  --sky-2: #f0dcbc;
-  --sky-3: #fbe8c6;
-  --glow-in:  rgba(255, 241, 203, .95);
-  --glow-mid: rgba(255, 205, 140, .45);
-  --glow-out: rgba(255, 216, 158, 0);
-  --wafer-face: #9cb4c6;
-  --wafer-die:  #7c97ac;
-  --wafer-grid: rgba(26, 38, 46, .19);
-  --wafer-edge: rgba(32, 46, 56, .55);
-  --wafer-rim:  rgba(255, 246, 225, .75);
-  --ridge-1: #bcc8ca;
-  --ridge-2: #94a4a6;
-  --ridge-3: #5f7275;
-  --ridge-4: #2c3a3d;
-  --haze:    rgba(248, 234, 210, .3);
-  --trace:   rgba(255, 214, 150, .62);
-  --via:     rgba(255, 224, 168, .95);
-  --star:    rgba(226, 232, 240, 0);
-  --scrim-1: rgba(10, 14, 14, 0);
-  --scrim-2: rgba(10, 14, 14, .30);
-  --scrim-3: rgba(10, 14, 14, .66);
+  /* hero — a silver-gelatin print: pale sky, white sun, black ridges */
+  --sky-0: #8d8d8d;
+  --sky-1: #b3b3b3;
+  --sky-2: #dedede;
+  --sky-3: #fdfdfd;
+  --glow-in:  rgba(255, 255, 255, .98);
+  --glow-mid: rgba(255, 255, 255, .5);
+  --glow-out: rgba(255, 255, 255, 0);
+  --wafer-face: #b4b4b4;
+  --wafer-die:  #969696;
+  --wafer-grid: rgba(20, 20, 20, .2);
+  --wafer-edge: rgba(20, 20, 20, .5);
+  --wafer-rim:  rgba(255, 255, 255, .85);
+  --ridge-1: #b6b6b6;
+  --ridge-2: #868686;
+  --ridge-3: #4d4d4d;
+  --ridge-4: #141414;
+  --haze:    rgba(255, 255, 255, .34);
+  --trace:   rgba(255, 255, 255, .72);
+  --via:     rgba(255, 255, 255, .98);
+  --star:    rgba(255, 255, 255, 0);
+  --scrim-1: rgba(8, 8, 8, 0);
+  --scrim-2: rgba(8, 8, 8, .30);
+  --scrim-3: rgba(8, 8, 8, .72);
 
-  --ray:     rgba(255, 245, 219, .4);
-  --wash-in: rgba(255, 246, 219, .42);
-  --wash-out:rgba(255, 212, 148, .1);
-  --rim-in:  rgba(255, 250, 232, .95);
-  --rim-mid: rgba(255, 240, 210, .4);
+  --ray:     rgba(255, 255, 255, .42);
+  --wash-in: rgba(255, 255, 255, .46);
+  --wash-out:rgba(255, 255, 255, .08);
+  --rim-in:  rgba(255, 255, 255, .95);
+  --rim-mid: rgba(255, 255, 255, .4);
 
-  --grain: .045;
+  --grain: .035;
 
   --ease:   cubic-bezier(.22, .78, .28, 1);
 
@@ -74,126 +80,130 @@
   --gutter: clamp(1.15rem, 5vw, 2.25rem);
 }
 
-/* ---------------------------------------------------- dark palette */
+/* ---------------------------------------------------- dark palette
+   Written once here, then applied twice below: by preference when
+   the toggle is on auto, and by the toggle when it is forced. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg:        #0b0b0c;
-    --bg-tint-a: rgba(233, 163, 107, .07);
-    --bg-tint-b: rgba(108, 178, 212, .055);
-    --card:      #131316;
-    --card-2:    #17171b;
-    --ink:       #ece7db;
-    --muted:     #918b7e;
-    --faint:     #6c675d;
-    --hairline:  rgba(236, 231, 219, .12);
-    --hairline-2:rgba(236, 231, 219, .06);
-    --accent:    #e9a36b;
-    --accent-soft: rgba(233, 163, 107, .14);
 
-    --c-current:  #74bada;
-    --c-code:   #ab92e8;
-    --c-markets: #68cb9c;
-    --c-misc: #e0a0b5;
+    --bg:        #080808;
+    --bg-tint-a: rgba(255, 255, 255, .035);
+    --bg-tint-b: rgba(255, 255, 255, .022);
+    --card:      #121212;
+    --card-2:    #171717;
+    --ink:       #f4f4f4;
+    --muted:     #a0a0a0;
+    --faint:     #6f6f6f;
+    --hairline:  rgba(244, 244, 244, .16);
+    --hairline-2:rgba(244, 244, 244, .08);
+    --accent:    #f4f4f4;
+    --accent-soft: rgba(244, 244, 244, .1);
 
-    --shadow-1: 0 1px 1px rgba(0, 0, 0, .5),
-                0 2px 8px -2px rgba(0, 0, 0, .6);
-    --shadow-2: 0 1px 1px rgba(0, 0, 0, .55),
-                0 12px 26px -14px rgba(0, 0, 0, .8),
+    --c-current: #e6e6e6;
+    --c-markets: #bdbdbd;
+    --c-code:    #9d9d9d;
+    --c-misc:    #7a7a7a;
+
+    --shadow-1: 0 1px 1px rgba(0, 0, 0, .55),
+                0 2px 8px -2px rgba(0, 0, 0, .7);
+    --shadow-2: 0 1px 1px rgba(0, 0, 0, .6),
+                0 12px 26px -14px rgba(0, 0, 0, .85),
                 0 40px 70px -44px rgba(0, 0, 0, 1);
 
-    --sky-0: #05080f;
-    --sky-1: #0f1520;
-    --sky-2: #241f26;
-    --sky-3: #46301e;
-    --glow-in:  rgba(255, 184, 108, .62);
-    --glow-mid: rgba(236, 130, 70, .26);
-    --glow-out: rgba(233, 140, 80, 0);
-    --wafer-face: #2d3d47;
-    --wafer-die:  #48616f;
-    --wafer-grid: rgba(178, 208, 226, .2);
-    --wafer-edge: rgba(150, 186, 204, .45);
-    --wafer-rim:  rgba(255, 206, 150, .7);
-    --ridge-1: #26333b;
-    --ridge-2: #19242b;
-    --ridge-3: #0e161b;
-    --ridge-4: #05090c;
-    --haze:    rgba(233, 140, 80, .1);
-    --trace:   rgba(233, 163, 107, .45);
-    --via:     rgba(255, 196, 132, .9);
-    --star:    rgba(226, 232, 240, .85);
-    --scrim-1: rgba(6, 7, 9, 0);
-    --scrim-2: rgba(6, 7, 9, .35);
-    --scrim-3: rgba(6, 7, 9, .78);
+    --sky-0: #050505;
+    --sky-1: #0d0d0d;
+    --sky-2: #1c1c1c;
+    --sky-3: #2e2e2e;
+    --glow-in:  rgba(255, 255, 255, .82);
+    --glow-mid: rgba(255, 255, 255, .22);
+    --glow-out: rgba(255, 255, 255, 0);
+    --wafer-face: #343434;
+    --wafer-die:  #4e4e4e;
+    --wafer-grid: rgba(235, 235, 235, .22);
+    --wafer-edge: rgba(235, 235, 235, .42);
+    --wafer-rim:  rgba(255, 255, 255, .75);
+    --ridge-1: #2b2b2b;
+    --ridge-2: #1e1e1e;
+    --ridge-3: #131313;
+    --ridge-4: #070707;
+    --haze:    rgba(255, 255, 255, .07);
+    --trace:   rgba(255, 255, 255, .42);
+    --via:     rgba(255, 255, 255, .92);
+    --star:    rgba(255, 255, 255, .85);
+    --scrim-1: rgba(4, 4, 4, 0);
+    --scrim-2: rgba(4, 4, 4, .36);
+    --scrim-3: rgba(4, 4, 4, .8);
 
-    --ray:     rgba(255, 190, 120, .22);
-  --wash-in: rgba(255, 198, 130, .46);
-  --wash-out:rgba(236, 130, 70, .08);
-    --wash-in: rgba(255, 198, 130, .46);
-    --wash-out:rgba(236, 130, 70, .08);
-    --rim-in:  rgba(255, 206, 150, .85);
-    --rim-mid: rgba(255, 190, 130, .3);
+    --ray:     rgba(255, 255, 255, .2);
+    --wash-in: rgba(255, 255, 255, .34);
+    --wash-out:rgba(255, 255, 255, .05);
+    --rim-in:  rgba(255, 255, 255, .9);
+    --rim-mid: rgba(255, 255, 255, .32);
 
-    --ray:     rgba(255, 190, 120, .22);
-  --rim-in:  rgba(255, 206, 150, .85);
-  --rim-mid: rgba(255, 190, 130, .3);
-
-  --grain: .06;
+    --grain: .05;
   }
 }
 
 /* same palette, forced by the toggle */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:        #0b0b0c;
-  --bg-tint-a: rgba(233, 163, 107, .07);
-  --bg-tint-b: rgba(108, 178, 212, .055);
-  --card:      #131316;
-  --card-2:    #17171b;
-  --ink:       #ece7db;
-  --muted:     #918b7e;
-  --faint:     #6c675d;
-  --hairline:  rgba(236, 231, 219, .12);
-  --hairline-2:rgba(236, 231, 219, .06);
-  --accent:    #e9a36b;
-  --accent-soft: rgba(233, 163, 107, .14);
 
-  --c-current:  #74bada;
-  --c-code:   #ab92e8;
-  --c-markets: #68cb9c;
-  --c-misc: #e0a0b5;
+  --bg:        #080808;
+  --bg-tint-a: rgba(255, 255, 255, .035);
+  --bg-tint-b: rgba(255, 255, 255, .022);
+  --card:      #121212;
+  --card-2:    #171717;
+  --ink:       #f4f4f4;
+  --muted:     #a0a0a0;
+  --faint:     #6f6f6f;
+  --hairline:  rgba(244, 244, 244, .16);
+  --hairline-2:rgba(244, 244, 244, .08);
+  --accent:    #f4f4f4;
+  --accent-soft: rgba(244, 244, 244, .1);
 
-  --shadow-1: 0 1px 1px rgba(0, 0, 0, .5),
-              0 2px 8px -2px rgba(0, 0, 0, .6);
-  --shadow-2: 0 1px 1px rgba(0, 0, 0, .55),
-              0 12px 26px -14px rgba(0, 0, 0, .8),
+  --c-current: #e6e6e6;
+  --c-markets: #bdbdbd;
+  --c-code:    #9d9d9d;
+  --c-misc:    #7a7a7a;
+
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, .55),
+              0 2px 8px -2px rgba(0, 0, 0, .7);
+  --shadow-2: 0 1px 1px rgba(0, 0, 0, .6),
+              0 12px 26px -14px rgba(0, 0, 0, .85),
               0 40px 70px -44px rgba(0, 0, 0, 1);
 
-  --sky-0: #05080f;
-  --sky-1: #0f1520;
-  --sky-2: #241f26;
-  --sky-3: #46301e;
-  --glow-in:  rgba(255, 184, 108, .62);
-  --glow-mid: rgba(236, 130, 70, .26);
-  --glow-out: rgba(233, 140, 80, 0);
-  --wafer-face: #2d3d47;
-  --wafer-die:  #48616f;
-  --wafer-grid: rgba(178, 208, 226, .2);
-  --wafer-edge: rgba(150, 186, 204, .45);
-  --wafer-rim:  rgba(255, 206, 150, .7);
-  --ridge-1: #26333b;
-  --ridge-2: #19242b;
-  --ridge-3: #0e161b;
-  --ridge-4: #05090c;
-  --haze:    rgba(233, 140, 80, .1);
-  --trace:   rgba(233, 163, 107, .45);
-  --via:     rgba(255, 196, 132, .9);
-  --star:    rgba(226, 232, 240, .85);
-  --scrim-1: rgba(6, 7, 9, 0);
-  --scrim-2: rgba(6, 7, 9, .35);
-  --scrim-3: rgba(6, 7, 9, .78);
+  --sky-0: #050505;
+  --sky-1: #0d0d0d;
+  --sky-2: #1c1c1c;
+  --sky-3: #2e2e2e;
+  --glow-in:  rgba(255, 255, 255, .82);
+  --glow-mid: rgba(255, 255, 255, .22);
+  --glow-out: rgba(255, 255, 255, 0);
+  --wafer-face: #343434;
+  --wafer-die:  #4e4e4e;
+  --wafer-grid: rgba(235, 235, 235, .22);
+  --wafer-edge: rgba(235, 235, 235, .42);
+  --wafer-rim:  rgba(255, 255, 255, .75);
+  --ridge-1: #2b2b2b;
+  --ridge-2: #1e1e1e;
+  --ridge-3: #131313;
+  --ridge-4: #070707;
+  --haze:    rgba(255, 255, 255, .07);
+  --trace:   rgba(255, 255, 255, .42);
+  --via:     rgba(255, 255, 255, .92);
+  --star:    rgba(255, 255, 255, .85);
+  --scrim-1: rgba(4, 4, 4, 0);
+  --scrim-2: rgba(4, 4, 4, .36);
+  --scrim-3: rgba(4, 4, 4, .8);
 
-  --grain: .06;
+  --ray:     rgba(255, 255, 255, .2);
+  --wash-in: rgba(255, 255, 255, .34);
+  --wash-out:rgba(255, 255, 255, .05);
+  --rim-in:  rgba(255, 255, 255, .9);
+  --rim-mid: rgba(255, 255, 255, .32);
+
+  --grain: .05;
 }
 
 /* ---------------------------------------------------- base */
@@ -243,20 +253,30 @@ body::after {
   padding: 0 var(--gutter) 7rem;
 }
 
+/* A link can no longer be a different colour from the text, so the rule
+   under it does the whole job: faint and thin at rest, solid ink and
+   twice as thick under the cursor. */
 a {
-  color: var(--accent);
-  text-decoration-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
   text-decoration-thickness: 1px;
-  text-underline-offset: .18em;
-  transition: text-decoration-color .18s var(--ease), color .18s var(--ease);
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color .18s var(--ease),
+              text-decoration-thickness .18s var(--ease);
 }
-a:hover { text-decoration-color: var(--accent); }
+a:hover {
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+}
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 5px;
 }
+
+::selection { background: var(--ink); color: var(--bg); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px;
@@ -309,7 +329,7 @@ a:hover { text-decoration-color: var(--accent); }
   content: "";
   width: 8px; height: 8px;
   border-radius: 2px;
-  background: linear-gradient(135deg, var(--accent), var(--c-current));
+  background: var(--ink);
   transform: rotate(45deg);
 }
 .topbar.is-stuck .mark,
@@ -338,15 +358,31 @@ a:hover { text-decoration-color: var(--accent); }
   transform: translateY(-1px);
 }
 
+/* The switch is the page in miniature: a disc split down the middle for
+   auto, all paper for light, all ink for dark. */
 .theme-icon {
-  width: 12px; height: 12px;
+  position: relative;
+  width: 13px; height: 13px;
+  flex: none;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: inset -4px -2px 0 0 var(--bg);
-  transition: box-shadow .3s var(--ease), background .3s var(--ease);
+  background: var(--bg);
+  overflow: hidden;
+  transition: background .3s var(--ease), border-color .3s var(--ease);
 }
-:root[data-theme="light"] .theme-icon { background: var(--accent); box-shadow: inset 0 0 0 0 var(--bg); }
-:root[data-theme="dark"]  .theme-icon { box-shadow: inset -5px -1px 0 0 var(--bg); }
+.theme-icon::after {
+  content: "";
+  position: absolute; inset: -1px;
+  background: currentColor;
+  clip-path: inset(0 0 0 50%);
+  transition: clip-path .34s var(--ease);
+}
+.icon-btn:hover .theme-icon,
+.theme-icon { color: inherit; }
+:root[data-theme="light"] .theme-icon::after { clip-path: inset(0 0 0 100%); }
+:root[data-theme="dark"]  .theme-icon::after { clip-path: inset(0 0 0 0); }
+
+.theme-label { min-width: 2.7em; text-align: left; }
 
 /* ---------------------------------------------------- hero */
 .hero {
@@ -361,7 +397,7 @@ a:hover { text-decoration-color: var(--accent); }
   content: "";
   position: absolute; inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
   pointer-events: none;
 }
 .hero svg { display: block; width: 100%; height: auto; }
@@ -436,7 +472,7 @@ a:hover { text-decoration-color: var(--accent); }
   left: clamp(1.25rem, 4.5%, 2.6rem);
   right: clamp(1.25rem, 4.5%, 2.6rem);
   bottom: clamp(1.1rem, 5%, 2rem);
-  color: #f8f4ea;
+  color: #ffffff;
 }
 .hero-text h1 {
   margin: 0 0 .5rem;
@@ -455,7 +491,7 @@ a:hover { text-decoration-color: var(--accent); }
   align-items: center;
   gap: .4rem .75rem;
   margin: 0;
-  color: rgba(248, 244, 234, .82);
+  color: rgba(255, 255, 255, .84);
   font-size: clamp(.6rem, 1.6vw, .72rem);
   letter-spacing: .24em;
   text-transform: uppercase;
@@ -553,23 +589,42 @@ h2 {
   border-color: var(--ink);
   box-shadow: var(--shadow-1);
 }
-.chip.is-active .dot { box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 30%, transparent); }
 .chip .count {
   font-size: .9em;
   font-variant-numeric: tabular-nums;
   opacity: .45;
 }
 
+/* topic marks. With no hue to spend, each topic gets its own geometry:
+   a disc, a diamond, a ring, a bar. Readable at 7px, and still readable
+   to anyone who cannot tell two greys apart. */
 .dot {
-  width: 6px; height: 6px;
+  width: 7px; height: 7px;
   border-radius: 50%;
   flex: none;
   background: currentColor;
+  transition: background .18s var(--ease), border-color .18s var(--ease);
 }
-.d-current  { background: var(--c-current); }
-.d-code   { background: var(--c-code); }
-.d-markets { background: var(--c-markets); }
-.d-misc   { background: var(--c-misc); }
+.d-current { background: var(--c-current); }
+.d-markets {
+  width: 6px; height: 6px;
+  border-radius: 1px;
+  background: var(--c-markets);
+  transform: rotate(45deg);
+}
+.d-code {
+  background: transparent;
+  border: 1.5px solid var(--c-code);
+}
+.d-misc {
+  width: 8px; height: 3px;
+  border-radius: 1px;
+  background: var(--c-misc);
+}
+
+/* on a filled chip the mark has to flip with the background */
+.chip.is-active .dot { background: var(--bg); border-color: var(--bg); }
+.chip.is-active .d-code { background: transparent; }
 
 /* ---------------------------------------------------- feed */
 .entries {
@@ -627,7 +682,7 @@ h2 {
 }
 
 .entry:hover, .entry:focus-visible {
-  background: var(--card);
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
   transform: translateY(-2px);
   box-shadow: var(--shadow-2);
   text-decoration: none;
@@ -875,7 +930,7 @@ figcaption {
   position: fixed;
   top: 0; left: 0;
   height: 2px; width: 0;
-  background: linear-gradient(to right, var(--accent), var(--c-current));
+  background: var(--ink);
   z-index: 1000;
   transition: width .08s linear;
 }
@@ -995,7 +1050,7 @@ footer a:hover { color: var(--accent); }
   overflow: hidden;
 }
 .palette::backdrop {
-  background: color-mix(in srgb, #0a0a0b 55%, transparent);
+  background: color-mix(in srgb, #0a0a0a 55%, transparent);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
 }
@@ -1061,7 +1116,7 @@ footer a:hover { color: var(--accent); }
 .palette-hit[data-cat="markets"] { --tint: var(--c-markets); }
 .palette-hit[data-cat="code"]    { --tint: var(--c-code); }
 .palette-hit[data-cat="misc"]    { --tint: var(--c-misc); }
-.palette-hit .dot { align-self: center; background: var(--tint); }
+.palette-hit .dot { align-self: center; }
 .palette-hit.is-active {
   background: color-mix(in srgb, var(--tint) 12%, transparent);
   box-shadow: inset 2px 0 0 var(--tint);
@@ -1093,10 +1148,22 @@ footer a:hover { color: var(--accent); }
   text-transform: uppercase;
   white-space: nowrap;
 }
+/* phone: the meta column has nothing left to take from the title */
+@media (max-width: 560px) {
+  .palette-hit { grid-template-columns: auto 1fr; }
+  .hit-meta {
+    grid-column: 2;
+    align-self: start;
+    margin-top: .25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .palette mark {
   padding: 0 .1em;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--tint, var(--accent)) 26%, transparent);
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
   color: inherit;
 }
 .palette-empty {
@@ -1183,30 +1250,30 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
   height: 96px;
   overflow: visible;
 }
-.ch-area { fill: color-mix(in srgb, var(--tint) 14%, transparent); stroke: none; }
+.ch-area { fill: color-mix(in srgb, var(--ink) 10%, transparent); stroke: none; }
 .ch-line {
   fill: none;
-  stroke: var(--tint);
+  stroke: var(--ink);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 .ch-dot {
-  fill: var(--card);
-  stroke: var(--tint);
+  fill: var(--bg);
+  stroke: var(--ink);
   stroke-width: 1.6;
   vector-effect: non-scaling-stroke;
   transition: r .14s var(--ease);
 }
-.ch-dot.is-on { fill: var(--tint); r: 4; }
+.ch-dot.is-on { fill: var(--ink); r: 4; }
 .ch-bar {
-  fill: color-mix(in srgb, var(--tint) 55%, transparent);
+  fill: color-mix(in srgb, var(--ink) 72%, transparent);
   transition: fill .14s var(--ease);
 }
-.ch-bar.is-on { fill: var(--tint); }
+.ch-bar.is-on { fill: var(--ink); }
 .ch-cursor {
-  stroke: var(--tint);
+  stroke: var(--ink);
   stroke-width: 1;
   stroke-dasharray: 2 3;
   opacity: 0;
@@ -1291,10 +1358,17 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
 .code-copy.is-bad { color: var(--accent); border-color: currentColor; }
 
 /* syntax tokens */
+/* No hues to spend here either: comments recede, strings sit on a faint
+   ground, numbers and keywords come forward by weight. */
 .t-c { color: var(--faint); font-style: italic; }
-.t-s { color: var(--c-markets); }
-.t-n { color: var(--c-code); }
-.t-k { color: var(--accent); font-weight: 500; }
+.t-s {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: 3px;
+  padding: 0 .12em;
+}
+.t-n { color: var(--ink); font-weight: 500; }
+.t-k { color: var(--ink); font-weight: 600; letter-spacing: .005em; }
 
 /* ---------------------------------------------------- scroll-linked hero
    app.js publishes --t (0 at the top, 1 once the hero has scrolled by). */
@@ -1386,26 +1460,17 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
    Schematic of a CPO switch package. Clicking a block writes its entry from
    <dl class="cpo-key"> into the panel; the flow buttons walk a dot along the
    two invisible rails (#cpo-tx / #cpo-rx). Behaviour is in app.js. */
+/* The three materials used to be three hues. They are now three values
+   off the page's own ink, so the diagram needs no palette of its own and
+   flips with the theme for free. */
 .cpo {
-  --cpo-el:       var(--accent);
-  --cpo-el-soft:  var(--accent-soft);
-  --cpo-opt:      var(--c-current);
-  --cpo-opt-soft: rgba(31, 101, 132, .13);
-  --cpo-cw:       #ad7a1a;
-  --cpo-cw-soft:  rgba(173, 122, 26, .14);
+  --cpo-el:       var(--ink);
+  --cpo-el-soft:  color-mix(in srgb, var(--ink) 9%, transparent);
+  --cpo-opt:      var(--muted);
+  --cpo-opt-soft: color-mix(in srgb, var(--muted) 13%, transparent);
+  --cpo-cw:       var(--faint);
+  --cpo-cw-soft:  color-mix(in srgb, var(--faint) 15%, transparent);
   margin: 2.2rem 0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cpo {
-    --cpo-opt-soft: rgba(116, 186, 218, .14);
-    --cpo-cw:       #e0b259;
-    --cpo-cw-soft:  rgba(224, 178, 89, .15);
-  }
-}
-:root[data-theme="dark"] .cpo {
-  --cpo-opt-soft: rgba(116, 186, 218, .14);
-  --cpo-cw:       #e0b259;
-  --cpo-cw-soft:  rgba(224, 178, 89, .15);
 }
 
 .cpo-head {
@@ -1486,8 +1551,10 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
 
 /* links */
 .cpo-el path     { stroke: var(--cpo-el);  stroke-width: 2.4; stroke-linecap: round; }
-.cpo-fiber path  { stroke: var(--cpo-opt); stroke-width: 2;   stroke-linecap: round; opacity: .9; }
-.cpo-cw path     { stroke: var(--cpo-cw);  stroke-width: 1.8; stroke-dasharray: 7 5; opacity: .85; }
+.cpo-fiber path  { stroke: var(--cpo-opt); stroke-width: 2;   stroke-linecap: butt;
+                   stroke-dasharray: 11 4; opacity: .95; }
+.cpo-cw path     { stroke: var(--cpo-cw);  stroke-width: 2;   stroke-linecap: round;
+                   stroke-dasharray: 0.1 6; opacity: .95; }
 .cpo-rail        { fill: none; stroke: none; }
 
 /* type inside the drawing */
@@ -1573,8 +1640,8 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
   vertical-align: middle;
 }
 .cpo-sw--el  { color: var(--cpo-el); }
-.cpo-sw--opt { color: var(--cpo-opt); }
-.cpo-sw--cw  { color: var(--cpo-cw); border-top-style: dashed; }
+.cpo-sw--opt { color: var(--cpo-opt); border-top-style: dashed; }
+.cpo-sw--cw  { color: var(--cpo-cw); border-top-style: dotted; border-top-width: 3px; }
 
 /* no-JS fallback: the same copy, as a plain key under the drawing */
 .cpo-key { margin: 1rem 0 0; font-size: .87rem; line-height: 1.6; }

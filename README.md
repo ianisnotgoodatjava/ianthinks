@@ -12,10 +12,12 @@ Fonts (Fraunces, Newsreader, IBM Plex Mono); drop those two `<link>` tags from
 | file | what it is |
 |---|---|
 | `index.html` | the whole site: hero, intro, filter chips, every entry |
-| `style.css`  | everything visual; all colours are variables in the first ~70 lines |
+| `style.css`  | everything visual; the whole palette is variables in the first ~200 lines |
 | `app.js`     | theme toggle, filtering, reveal, parallax, progress — then the interactive layer: search palette, sortable tables, charts, code blocks |
 | `assets/`    | images you add (the two grid tiles in there are unused now) |
 | `build.py`   | optional: bundles the site into one file at `dist/page.html` |
+| `make-og.py` | redraws `og.png`, the link-preview card, from the hero itself |
+| `og.png`     | generated — don't edit it by hand, re-run `make-og.py` |
 
 ## one-file build
 The site needs no build step — `index.html`, `style.css` and `app.js` are served
@@ -59,7 +61,7 @@ One chronological feed, filterable. Three topics:
 A long piece can say more in the closed row: `<b class="entry-hint">` ends the
 note with one italic line about what's inside, and a `<span class="entry-tags">`
 of 3–6 short `<span>`s sits under it as subject chips (the first picks up the
-topic colour). Both hide themselves once the entry is open, and the narrow
+topic's grey). Both hide themselves once the entry is open, and the narrow
 layout drops all but the first three tags.
 
 Everything opens in place — there are no other pages to link to. Chip counts
@@ -80,15 +82,15 @@ update themselves, and a topic with no entries greys its chip out.
        data-labels="Q1,Q2,Q3,Q4,Q1,Q2"
        data-unit="%" data-caption="Revenue growth, year on year"></div>
   ```
-  `data-kind` is `line` or `bar`; everything else is optional. It picks up the
-  entry's topic colour, reads out values on hover, and is keyboard-navigable
-  with the arrow keys. Needs at least two values.
+  `data-kind` is `line` or `bar`; everything else is optional. It draws in the
+  page's ink, reads out values on hover, and is keyboard-navigable with the
+  arrow keys. Needs at least two values.
 - `<p class="disclaimer">` for the not-advice line on a stocks entry.
 
 ### long pieces
 A piece with sections takes `class="entry-body is-long"` — a wider measure —
 and `<h3>` for each section heading (they get a short rule above them in the
-topic's colour). `<p class="lede">` sets the opening paragraph slightly larger.
+topic's grey). `<p class="lede">` sets the opening paragraph slightly larger.
 
 ### the CPO diagram
 `index.html` carries one hand-drawn interactive figure, `<figure class="cpo">`,
@@ -135,15 +137,67 @@ their OS accessibility settings.
 ## adding a fourth topic
 1. Add `--c-newthing` to the `:root`, `prefers-color-scheme` and
    `:root[data-theme="dark"]` token blocks in `style.css` — all three need it.
+   It is a grey, not a hue: pick a step that is not already taken and that is
+   not the ink value itself, or the label will compete with the title.
 2. Add `.d-newthing` and `.c-newthing` rules next to the others, plus the
-   `.entry-item[data-cat="newthing"] .entry { --tint: … }` line.
+   `.entry-item[data-cat="newthing"] .entry { --tint: … }` line. Give
+   `.d-newthing` a shape of its own — the four in use are a disc, a diamond,
+   a ring and a bar — because the grey alone is not enough to tell topics
+   apart, and is no help at all to a reader who cannot separate two greys.
 3. Add one `<button class="chip" data-filter="newthing">` to `.filters`.
+
+## the palette
+There are two colours on this site: the page and the ink. Light mode is white
+paper with near-black ink; dark mode is the same drawing with the two swapped.
+Nothing is tinted — every "accent", every topic mark, every chart bar and every
+line in the CPO diagram is a step on that one grey ramp, mixed out of `--ink`
+and `--bg` so it flips with the theme without a second set of values.
+
+That costs the page its easiest way to tell things apart, so the things that
+used to differ by hue now differ by form instead:
+
+| was a colour | is now |
+|---|---|
+| topic dots | four shapes — disc, diamond, ring, bar |
+| links | the rule under them: thin and faint, thick and solid on hover |
+| code keywords / strings / numbers | weight, and a faint ground behind strings |
+| the diagram's three signal kinds | solid, long-dash, dotted |
+
+Keep that rule when you add anything: if two things need telling apart, give
+them different shapes, weights or dash patterns, not two greys.
+
+The toggle in the top bar cycles **auto → light → dark**, with auto following
+the OS setting, and remembers the choice in `localStorage`. The disc on the
+button is the page in miniature — split for auto, all paper for light, all ink
+for dark. A tiny inline script in `<head>` applies a stored choice before first
+paint so the page never flashes the wrong polarity.
 
 ## the artwork
 All original SVG — no stock photos, no licensing, no external requests.
 The hero is inlined in `index.html` and drawn with CSS classes rather than fixed
-fills, so it repaints for dark mode. Ridge shapes are the `<path class="ridge-N">`
-lines. The `.hero-scrim` div keeps the title legible — don't remove it.
+fills, so it repaints for dark mode: in light it reads as a silver-gelatin print
+(pale sky, white sun, black ridges), in dark as the same scene at night. Ridge
+shapes are the `<path class="ridge-N">` lines. The `.hero-scrim` div keeps the
+title legible — don't remove it.
+
+## the link-preview card
+`og.png` is the 1200x630 image that Slack, iMessage and every social site show
+when someone pastes a link. It is generated, not drawn:
+
+```
+python3 make-og.py
+```
+
+That lifts the hero straight out of `index.html`, inlines `style.css`, forces
+dark mode and photographs the result with headless Chrome. `--light` draws the
+other polarity, and `--out somewhere.png` writes elsewhere so you can look
+before overwriting. It needs Chrome (or Chromium, Edge, Brave) installed, and
+the network, because the title is set in a webfont.
+
+Re-run it after any change to the hero artwork or the palette. The reason it
+exists is that the hand-made card did not get re-run: `og.png` was still warm
+and orange a whole redesign after the page had gone black and white, so every
+link preview advertised a site that no longer existed.
 
 ## before going public
 - [ ] Register `ianthinks.com` (Cloudflare Registrar, at cost, ~$10/yr)
