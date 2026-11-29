@@ -33,7 +33,7 @@ CHROMES = (
     "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
 )
 
-# The hero is drawn to a 800x460 viewBox and the card is wider than that, so
+# The hero is drawn to a 800x400 viewBox and the card is wider than that, so
 # the drawing covers the frame and gives up a little off the top and bottom
 # rather than sitting letterboxed in it.
 FRAME = """
@@ -58,6 +58,10 @@ FRAME = """
   /* A screenshot catches one frame of an animation, and which frame is
      anybody's guess. Hold every element at its resting state instead. */
   *, *::before, *::after { animation: none !important; }
+
+  /* The ping ring only exists mid-flight; frozen at its start radius it
+     just doubles the inner ring, so drop it from the still. */
+  .h-ping { display: none; }
 
   .hero-text { bottom: 3.2rem; left: 3.6rem; right: 3.6rem; }
   .hero-text h1 { font-size: 7.4rem; margin-bottom: .75rem; }
