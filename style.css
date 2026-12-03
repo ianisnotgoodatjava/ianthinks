@@ -1623,3 +1623,39 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
 .entry-item[data-cat="markets"] .entry-body { --tint: var(--c-markets); }
 .entry-item[data-cat="code"]    .entry-body { --tint: var(--c-code); }
 .entry-item[data-cat="misc"]    .entry-body { --tint: var(--c-misc); }
+
+/* ---------------------------------------------------- sources list
+   Claim first, then where to check it. Smaller than body copy — it's
+   apparatus, not argument. */
+.entry-body .sources-note {
+  margin-bottom: .8rem;
+  color: var(--faint);
+  font-size: .86rem;
+}
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: src;
+}
+.sources li {
+  position: relative;
+  margin: 0 0 .85rem;
+  padding-left: 1.6rem;
+  font-size: .87rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.sources li::before {
+  counter-increment: src;
+  content: counter(src);
+  position: absolute;
+  left: 0;
+  top: .12em;
+  color: var(--faint);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+.sources li b { color: var(--ink); font-weight: 600; }
+.sources li a { color: var(--accent); text-underline-offset: 2px; }
