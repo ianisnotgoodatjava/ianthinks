@@ -101,7 +101,7 @@ long enough that the summary row has scrolled out of sight:
 ```html
 <header class="post-header">
   <h2>The title again, big</h2>
-  <p class="tagline"><span>Current events</span><span>3 December 2026</span></p>
+  <p class="tagline"><span>Current events</span><span>29 November 2026</span></p>
 </header>
 ```
 
