@@ -824,8 +824,13 @@ figcaption {
   border-bottom: 1px solid var(--hairline-2);
 }
 .post-header .cat { margin-bottom: .85rem; }
-.post-header h1 {
+.post-header h1,
+.post-header h2 {
   margin: 0 0 .6rem;
+  /* h2 is the small letterspaced label elsewhere on the page — a display
+     title has to undo all of that, not just resize it */
+  color: var(--ink);
+  text-transform: none;
   font-family: "Fraunces", ui-serif, Georgia, serif;
   font-size: clamp(2.1rem, 1.5rem + 3vw, 3.2rem);
   font-weight: 500;
@@ -838,6 +843,11 @@ figcaption {
   color: var(--faint);
   text-shadow: none;
   letter-spacing: .16em;
+}
+.post-header h2::before { display: none; }   /* no section rule on a title */
+.entry-body .post-header {
+  margin-top: .3rem;
+  text-align: left;
 }
 
 .progress {
@@ -1667,3 +1677,110 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
   border-top: 1px solid var(--hairline-2);
 }
 .entry-body .disclaimer + h3::before { display: none; }
+
+/* a Sources heading can follow the dateline instead of the disclaimer, when the
+   disclaimer has moved to the top of the piece */
+.entry-body .dateline + h3 {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--hairline-2);
+}
+.entry-body .dateline + h3::before { display: none; }
+
+/* ---------------------------------------------------- disclaimer, up front
+   A note that opens a piece has to look like something the reader is meant to
+   read first. The footer version is italic fine print; this one is not. */
+.entry-body .disclaimer.is-top {
+  margin: 0 0 1.9rem !important;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--hairline-2);
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 9px 9px 0;
+  background: var(--card-2);
+  color: var(--muted);
+  font-size: .84rem !important;
+  font-style: normal;
+  line-height: 1.68;
+}
+
+/* ---------------------------------------------------- the routing figure
+   Two paths out of one sale. The three kinds of path differ by dash pattern,
+   not by shade, because two greys would be no help to anyone who cannot
+   separate them. */
+.route-fig { margin: 2rem 0; }
+.route-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.route-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;   /* below this it scrolls — shrinking it kills the labels */
+  height: auto;
+}
+.rt-box {
+  fill: var(--card);
+  stroke: var(--hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.rt-box-end { fill: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+.rt-label {
+  fill: var(--ink);
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+.rt-sub {
+  fill: var(--faint);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.rt-tiny {
+  fill: var(--faint);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.rt-axis {
+  fill: var(--faint);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.rt-big {
+  fill: var(--ink);
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rt-big-sm {
+  fill: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.rt-flow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.rt-paper  { stroke-dasharray: none; }
+.rt-goods  { stroke-dasharray: 9 5; }
+.rt-onward { stroke-dasharray: 1.5 4; }
+.rt-head { fill: var(--ink); }
+.rt-rule {
+  fill: none;
+  stroke: var(--hairline-2);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}

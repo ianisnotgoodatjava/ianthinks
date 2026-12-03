@@ -202,6 +202,556 @@
        write the body inside .entry-body, keep newest first. -->
   <ul class="entries" id="feed">
 
+    <li class="entry-item reveal" data-cat="current">
+      <details class="entry-card">
+        <summary class="entry">
+          <span class="cat c-current"><i class="dot d-current"></i>Current events</span>
+          <span class="entry-title">Who benefits most from Jensen Huang's ouster?</span>
+          <span class="entry-meta">Dec 2026 · Export controls · 12 min</span>
+          <span class="entry-note">
+            Huang resigned on 12 November and was back in the chair eleven days
+            later — but the question the episode raised hasn't gone away. Not
+            whether the China hawks are right, and not whether he deserved to
+            go: who stood to gain if NVIDIA's relationship with the Chinese
+            market were broken open, and what the incentives look like once you
+            stop guessing at motives and start counting compute.
+            <b class="entry-hint">Includes the billing-versus-shipping gap drawn out, and Anthropic's chip mix against OpenAI's.</b>
+          </span>
+          <span class="entry-tags">
+            <span>Export controls</span>
+            <span>Singapore transshipment</span>
+            <span>Anthropic vs OpenAI</span>
+            <span>Distillation</span>
+            <span>Compute mix</span>
+          </span>
+          <span class="entry-arrow" aria-hidden="true">→</span>
+        </summary>
+        <div class="entry-body is-long">
+
+          <header class="post-header">
+            <h2>Who benefits most from Jensen Huang's ouster?</h2>
+            <p class="tagline">
+              <span>Current events</span>
+              <span>3 December 2026</span>
+              <span>12 min</span>
+            </p>
+          </header>
+
+          <p class="disclaimer is-top">
+            This is about incentives, not accusations. Nobody named here has been
+            accused — by me or by anyone else I can find — of any role in Jensen
+            Huang's resignation, and nothing below should be read as claiming
+            otherwise. Asking who gains from an outcome is not the same as
+            saying they engineered it. It is also not investment advice, and I
+            am not a licensed advisor. Capacity splits, revenue attributions and
+            compute shares here are third-party estimates where I say so;
+            several of the underlying events are still live legal proceedings
+            where nothing has been proven. I may hold positions in companies
+            mentioned and may change them without updating this page.
+          </p>
+
+          <p class="lede">
+            Before getting into this, I want to make clear that this is not a
+            debate about whether China hawks or China doves are right, whether
+            Jensen Huang's position on China is good or bad, or whether he
+            deserved to remain at the helm of NVIDIA. Rather, I want to examine
+            the economic and political incentives behind his ouster. More
+            specifically: who stood to benefit the most if Huang were removed
+            and NVIDIA's relationship with the Chinese market fundamentally
+            changed?
+          </p>
+          <p>
+            One prominent theory points to Dario Amodei, CEO of Anthropic,
+            potentially alongside China hawks in Washington, as parties who
+            could benefit from such an outcome. Several articles from reputable
+            publications, including SemiAnalysis, Business Insider and Fortune,
+            have discussed aspects of this theory. I am less interested in
+            speculating about individual motives than in understanding the
+            underlying incentives. Why might these parties want this to happen,
+            and what would they stand to gain?
+          </p>
+          <p>
+            One thing to get out of the way first, because it changes how you
+            read everything after it: the ouster did not hold. Huang resigned on
+            12 November 2026 and NVIDIA's board reinstated him on 23 November,
+            unanimously, eleven days later. He is CEO again as I write this. That
+            makes the question below a counterfactual rather than a
+            post-mortem — but not an idle one. The congressional scrutiny that
+            came with the episode has not been reinstated away: Huang still has
+            to testify about what he knew regarding export-controlled chips
+            reaching China. The incentives that made those eleven days valuable
+            to somebody are the same incentives operating now.
+          </p>
+
+          <h3>NVIDIA's position on China</h3>
+          <p>
+            Huang has repeatedly advocated for maintaining access to the Chinese
+            market, a position that has put him at odds with China hawks in
+            Washington. In a September 2025 interview on the BG2 podcast, he took
+            direct aim at the term itself: if you are a China hawk, he said, you
+            get to wear that label with pride, almost like a badge of honour —
+            and to him it is a badge of shame. He went further, arguing that
+            restricting America's ability to compete in China would undermine
+            the country's technological leadership, and warning that doing so
+            would hand Chinese companies, Huawei in particular, the room to grow
+            their own AI hardware ecosystems.
+          </p>
+          <p>
+            From NVIDIA's perspective, maintaining access to China is an enormous
+            commercial opportunity. While official exports of the most advanced
+            chips are banned, NVIDIA's chips can still reach Chinese end users
+            through indirect distribution channels, third-party intermediaries
+            and transshipment through other countries in Southeast Asia.
+          </p>
+          <p>
+            The most prominent case so far came in March 2026, when US
+            prosecutors charged Super Micro co-founder Yih-Shyan "Wally" Liaw and
+            two others with diverting roughly $2.5 billion of servers containing
+            NVIDIA's B200 and H200 chips to China through a Southeast Asian
+            company. Per the indictment, a pass-through company placed the
+            orders and a logistics firm repackaged the servers into unmarked
+            boxes, with non-working dummy units used to satisfy auditors. Liaw
+            has pleaded not guilty and left Super Micro's board; Super Micro
+            itself was not charged and says it cooperated with investigators.
+          </p>
+          <p>
+            A Bloomberg investigation in late November found something more
+            direct. An NVIDIA GB300 NVL72 rack — 72 restricted Blackwell Ultra
+            chips — had surfaced at a Shanghai data centre tied to Alice Huang,
+            founder of the Singapore-based cloud firm Megaspeed, where an
+            operating company pledged it as collateral for a 96 million yuan
+            (about $14 million) loan from Shanghai Innovation Bank. Bloomberg
+            matched the serial number in a public warranty database to a rack
+            built by Gigabyte, the Taiwanese OEM whose server business is
+            concentrated almost entirely on NVIDIA. Filings at the same site
+            described a GB200 server and, separately, Hopper-generation machines
+            from Super Micro and Dell pledged against a 200 million yuan loan.
+            None of this has been shown to involve Megaspeed or Alice Huang in
+            bringing the hardware into China; the operating company says its work
+            for Megaspeed was ordinary commercial cooperation.
+          </p>
+
+          <h3>The Singapore gap</h3>
+          <p>
+            Singapore is a particularly interesting example. NVIDIA reported
+            approximately $23.7 billion in revenue attributed to Singapore in
+            fiscal year 2025 — $23,684 million of $130,497 million, roughly 18%
+            of total revenue. That figure deserves additional explanation. NVIDIA
+            reports geographic revenue based on customer billing location, not
+            the final destination of its products. The company states explicitly
+            that customers use Singapore to centralise invoicing and that its
+            products are almost always shipped elsewhere. Actual shipments to
+            Singapore accounted for less than 2% of total revenue. Both numbers
+            are in the 10-K.
+          </p>
+          <p>
+            So the paper trail and the pallets part company by about sixteen
+            points of revenue, and the filing tells you they do:
+          </p>
+
+          <figure class="route-fig">
+            <div class="route-scroll">
+              <svg class="route-svg" viewBox="0 0 640 286" role="img"
+                   aria-label="Diagram: NVIDIA and its OEM partners split into two paths. The paper trail runs to a Singapore invoicing entity and accounts for 18 percent of fiscal 2025 revenue by billing location. The physical goods run to Malaysia and Southeast Asia and onward to China, while shipments actually landing in Singapore are under 2 percent of revenue.">
+                <defs>
+                  <marker id="rt-head" viewBox="0 0 10 10" refX="8" refY="5"
+                          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path class="rt-head" d="M0,1 L9,5 L0,9 Z"/>
+                  </marker>
+                </defs>
+
+                <text class="rt-axis" x="0" y="14">One sale, two paths</text>
+
+                <!-- origin -->
+                <rect class="rt-box" x="0" y="104" width="158" height="62" rx="7"/>
+                <text class="rt-label" x="79" y="128" text-anchor="middle">NVIDIA</text>
+                <text class="rt-sub" x="79" y="145" text-anchor="middle">+ OEM partners</text>
+                <text class="rt-tiny" x="79" y="158" text-anchor="middle">Gigabyte · SMCI · Dell</text>
+
+                <!-- paper path -->
+                <path class="rt-flow rt-paper" marker-end="url(#rt-head)"
+                      d="M158,124 C197,124 197,64 236,64"/>
+                <rect class="rt-box" x="248" y="34" width="150" height="60" rx="7"/>
+                <text class="rt-label" x="323" y="58" text-anchor="middle">Singapore entity</text>
+                <text class="rt-sub" x="323" y="75" text-anchor="middle">centralised invoicing</text>
+                <text class="rt-big" x="416" y="62">18%</text>
+                <text class="rt-sub" x="416" y="78">of FY25 revenue,</text>
+                <text class="rt-sub" x="416" y="90">by billing location</text>
+
+                <!-- goods path -->
+                <path class="rt-flow rt-goods" marker-end="url(#rt-head)"
+                      d="M158,146 C197,146 197,206 236,206"/>
+                <rect class="rt-box" x="248" y="176" width="134" height="60" rx="7"/>
+                <text class="rt-label" x="315" y="200" text-anchor="middle">Malaysia · SE Asia</text>
+                <text class="rt-sub" x="315" y="217" text-anchor="middle">transit, repackaging</text>
+
+                <path class="rt-flow rt-onward" marker-end="url(#rt-head)"
+                      d="M382,206 L444,206"/>
+                <rect class="rt-box rt-box-end" x="456" y="176" width="134" height="60" rx="7"/>
+                <text class="rt-label" x="523" y="200" text-anchor="middle">China</text>
+                <text class="rt-sub" x="523" y="217" text-anchor="middle">Shanghai data centre</text>
+
+                <!-- the gap -->
+                <path class="rt-rule" d="M0,262 L640,262"/>
+                <text class="rt-sub" x="0" y="280">Shipments actually landing in Singapore:</text>
+                <text class="rt-big-sm" x="258" y="281">under 2% of revenue</text>
+
+                <!-- legend -->
+                <g>
+                  <path class="rt-flow rt-paper" d="M398,118 L434,118"/>
+                  <text class="rt-sub" x="442" y="122">paper trail</text>
+                  <path class="rt-flow rt-goods" d="M398,140 L434,140"/>
+                  <text class="rt-sub" x="442" y="144">physical goods</text>
+                  <path class="rt-flow rt-onward" d="M398,162 L434,162"/>
+                  <text class="rt-sub" x="442" y="166">onward, undeclared</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              Billed in one place, delivered in another. The 18% and the
+              under-2% are both NVIDIA's own figures from its FY2025 10-K; the
+              onward leg is what prosecutors and reporters allege, not anything
+              the company reports. Dash patterns, not shades, tell the three
+              kinds of path apart.
+            </figcaption>
+          </figure>
+
+          <p>
+            Given Singapore's relatively small domestic market compared with the
+            scale of NVIDIA's reported billings, it is reasonable to question
+            where these products ultimately end up. China is probably the most
+            reasonable assumption, particularly given the restrictions on direct
+            exports to that market. Malaysia and other Southeast Asian countries
+            are also worth examining as potential transit or redistribution
+            points. I want to be careful here: a centralised invoicing hub is a
+            completely ordinary tax and treasury arrangement, and the gap between
+            billing and shipping is not itself evidence of diversion. It is
+            evidence that the public numbers cannot tell you where the hardware
+            went.
+          </p>
+
+          <h3>What happened</h3>
+          <p>
+            Some background. Data centres have become increasingly unpopular
+            across the United States, emerging as a contentious political issue
+            ahead of the 2026 midterms. On 3 November, voters in ten states
+            considered 41 local ballot measures related to data centre
+            development, and the results went almost unanimously against new
+            development — Ballotpedia's own post-election count has voters
+            favouring limits in 40 of the 41. Across all of 2026 the tally runs
+            to 47 measures decided so far, 46 of them on the limiting side.
+            Concerns over rising electricity costs, water consumption and the
+            strain on local infrastructure have turned the rapid expansion of AI
+            infrastructure into a growing political liability for the technology
+            industry.
+          </p>
+          <p>
+            Against this backdrop, NVIDIA was hit by an unexpected leadership
+            shock. Huang announced his resignation as CEO following personal
+            controversies; CFO Colette Kress stepped in as interim CEO and
+            Harvey Jones became the company's first board chair. The timing is
+            undeniably important. Public opposition to data centre development
+            was reaching new heights, and skepticism toward the rapid expansion
+            of AI was increasingly entering mainstream political discourse. There
+            could hardly have been a more opportune moment to undermine Huang's
+            public standing, even if only temporarily — and temporarily is
+            exactly what it turned out to be. It is still worth examining how
+            the circumstances surrounding his resignation became public, who may
+            have had access to the information, and who might have had an
+            incentive to bring it to the media. The reporting ties the matter to
+            allegations about his personal life, one strand of which runs back
+            through Alice Huang to the same Megaspeed story above — which is to
+            say the personal and the export-control threads were never cleanly
+            separate.
+          </p>
+
+          <h3>Who was behind it?</h3>
+          <p>
+            The first potential explanation is geopolitical. Much of the
+            attention has turned to Dario Amodei, co-founder and CEO of
+            Anthropic, who has been one of the most vocal advocates for
+            restricting China's access to advanced American AI chips, a position
+            that stands in stark contrast to Huang's. At Davos in January 2026,
+            responding to the decision to let NVIDIA resume H200 sales to
+            pre-approved Chinese customers, Amodei called the policy crazy and
+            said it was a bit like selling nuclear weapons to North Korea.
+          </p>
+          <p>
+            However, the disagreement may also have a significant commercial
+            dimension. Chinese AI developers, including DeepSeek, Alibaba's Qwen
+            and Moonshot AI's Kimi, have released increasingly capable
+            open-weight models, allowing developers to download, modify and
+            deploy them with considerably fewer restrictions than proprietary
+            models such as Anthropic's Claude and OpenAI's flagship models.
+            Although American AI companies have historically favoured
+            proprietary models, this distinction is no longer absolute. OpenAI
+            released gpt-oss-120b and gpt-oss-20b in August 2025 under Apache
+            2.0, marking a notable shift toward making some of its technology
+            more accessible to developers.
+          </p>
+          <p>
+            One reason Chinese models have attracted considerable attention is
+            their ability to deliver competitive performance at significantly
+            lower development and deployment costs. Knowledge distillation is a
+            particularly important technique in this process: a smaller model is
+            trained to reproduce the capabilities and behaviour of a more
+            powerful teacher model. Rather than developing every capability
+            entirely from scratch, developers can use the outputs of an existing
+            model to train a more efficient one, potentially reducing the
+            computing resources, time and expense required to achieve strong
+            performance.
+          </p>
+          <p>
+            This is particularly relevant because in February 2026 Anthropic
+            accused several Chinese AI developers — DeepSeek, Moonshot AI and
+            MiniMax — of conducting large-scale distillation campaigns against
+            its Claude models. Anthropic alleged roughly 16 million exchanges
+            through about 24,000 fraudulent accounts, with MiniMax accounting for
+            around 13 million of them, targeting what it called its most
+            differentiated capabilities: agentic reasoning, tool use and coding.
+            Note what Anthropic itself connected those two threads with:
+            restricted chip access, it argued, limits both direct model training
+            <em>and</em> the scale of illicit distillation. That is the export
+            control case and the competitive case stated in one breath, by the
+            party holding both.
+          </p>
+          <p>
+            From Anthropic's perspective this is also a business issue, and
+            there is a direct commercial incentive to advocate for restricting
+            China's access to advanced computing resources. Greater access to
+            NVIDIA's hardware would let Chinese developers train more capable
+            models, expand their computing capacity and deploy AI systems at
+            larger scale. These companies are also increasingly competing with
+            American AI laboratories for developers, enterprise customers and
+            global market share. If Chinese companies can build capable models
+            more cheaply, distribute them openly and use distillation to narrow
+            the performance gap, they put downward pressure on the pricing and
+            margins of proprietary American AI providers.
+          </p>
+
+          <h3>Why Anthropic and not OpenAI?</h3>
+          <p>
+            Both OpenAI and Anthropic build closed models, so why do people
+            single out Anthropic and Amodei rather than OpenAI? First, while both
+            companies support tighter national security controls on AI and trade
+            restrictions, Amodei has been far more vocal, and Anthropic has put
+            $40 million into Public First Action, the pro-regulation group behind
+            a set of allied super PACs, to push that agenda in Washington — money
+            that, by the Washington Post's count, backed mostly winning
+            candidates in the midterms. OpenAI, on the other hand, has
+            flip-flopped on its position and has even released open-weight
+            models, and its president sits behind the rival super PAC.
+          </p>
+          <p>
+            The two companies also differ in how much they depend on NVIDIA,
+            which shapes how much each has to lose if NVIDIA is thrown into
+            turmoil. Based on the available evidence, Anthropic looks
+            <em>less</em> dependent on NVIDIA than OpenAI, not more. That doesn't
+            mean Anthropic doesn't need NVIDIA at all. Third-party estimates of
+            its contracted capacity put its future footprint at about 11 GW:
+          </p>
+
+          <div class="chart" data-kind="bar"
+               data-values="4.7,4.5,1.2,0.8"
+               data-labels="NVIDIA,Google TPU,Trainium,AMD"
+               data-unit=" GW"
+               data-caption="Anthropic contracted capacity by supplier — third-party estimate, ~11 GW total"></div>
+
+          <p>
+            NVIDIA at roughly 42% of that, Google TPUs at 4.5 GW, Trainium at
+            1.2 GW and AMD at 0.8 GW. These are estimates, not official figures,
+            they are contested — at least one tally puts NVIDIA's share nearer
+            10% of a larger 12.8 GW book — and much of the capacity won't come
+            online until 2027 or later.
+          </p>
+          <p>
+            What's running today is a different picture. Anthropic is reportedly
+            targeting more than 3.5 GW by the end of 2026, up from an estimated
+            1.4 GW at the end of 2025, and plans to roughly double that in 2027.
+            Today's mix leans away from NVIDIA. Trainium is likely the largest
+            piece, since Anthropic was already using more than one million
+            Trainium2 chips as of April, with nearly 1 GW of Trainium2 and
+            Trainium3 capacity coming online by year-end. Google TPUs contribute
+            about 1 GW. NVIDIA is a meaningful but smaller share, mainly from the
+            Colossus 1 deal — over 300 MW and more than 220,000 GPUs — plus some
+            Azure capacity. AMD is still small, with the MI450 rollout starting
+            in 2027.
+          </p>
+          <p>
+            OpenAI is in a very different position. By SemiAnalysis's estimate,
+            more than 90% of its compute runs on NVIDIA today. It has lined up
+            alternatives, though most of them are years away: 6 GW of AMD GPUs,
+            10 GW of custom chips it is co-designing with Broadcom, and 750 MW
+            from Cerebras under a deal worth more than $10 billion. The Broadcom
+            chip has already slipped once and was not in production as of
+            January's reporting. For now OpenAI remains one of NVIDIA's most
+            concentrated customers, while Anthropic has already spread its
+            workloads across several chip families.
+          </p>
+
+          <div class="chart" data-kind="bar"
+               data-values="42,90"
+               data-labels="Anthropic,OpenAI"
+               data-unit="%"
+               data-caption="NVIDIA's share of compute — Anthropic contracted vs OpenAI today, both estimates"></div>
+
+          <p>
+            That is the whole asymmetry, and it is worth stating plainly because
+            it cuts against the lazy version of this theory. The lazy version
+            says a rival lab wanted NVIDIA hurt. But a company that still sources
+            42% of its contracted capacity from NVIDIA does not want NVIDIA
+            broken; it wants NVIDIA's <em>China business</em> closed, which is a
+            different thing entirely. Shut the China channel and Chinese labs
+            train on less compute, distillation gets harder to run at scale, and
+            the open-weight price pressure on proprietary models eases — while
+            the chips that would have gone to Shanghai become available to buyers
+            in Texas. You do not have to believe anyone briefed a journalist to
+            see that the incentive points one way.
+          </p>
+          <p>
+            Of course, you'll probably never get a fully confirmed answer about
+            who was behind it — and the reinstatement eleven days later suggests
+            that whoever benefited from those eleven days did not get to keep the
+            winnings. But you can reasonably make a guess by asking who benefits
+            most, and then checking whether their compute bill agrees with you.
+          </p>
+
+          <p class="dateline">Written 3 December 2026.</p>
+
+          <h3>Sources</h3>
+          <p class="sources-note">
+            Where the load-bearing numbers and events here can be checked, in
+            roughly the order they come up. Several are third-party estimates or
+            secondary reporting rather than company disclosures, and I've said
+            so where that is the case. Two figures I could not verify at all are
+            marked.
+          </p>
+          <ul class="sources">
+            <li><b>Huang's resignation, 12 November 2026.</b> NVIDIA's own
+              <a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition">CEO transition release</a>
+              and the accompanying
+              <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">8-K</a>;
+              <a href="https://www.cnbc.com/2026/11/12/nvidia-jensen-huang-ceo-live-updates.html">CNBC</a>
+              for the day's reporting and Colette Kress's interim appointment.
+              The company gave no reason.</li>
+
+            <li><b>And his reinstatement, 23 November 2026.</b> The
+              <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm">8-K</a>
+              recording that the board voted unanimously to reinstate him as
+              president, CEO and director, effective immediately. This is the
+              fact that makes the piece above a counterfactual.</li>
+
+            <li><b>The scandal timeline, and the Alice Huang strand.</b>
+              <a href="https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/">TechCrunch</a>.
+              Allegations, not findings — treat the whole strand accordingly.</li>
+
+            <li><b>"A badge of shame."</b> Huang on the BG2 podcast, around 25
+              September 2025. I could not find a durable link to the episode
+              itself, so this is secondary:
+              <a href="https://www.pcgamer.com/hardware/jensen-huang-says-the-us-needs-to-go-compete-on-ai-chips-against-china-because-theyre-nanoseconds-behind-us">PC Gamer</a>
+              on the same interview, including the "nanoseconds behind us" line.
+              I've paraphrased rather than quoted because the wording in
+              circulation varies between write-ups.</li>
+
+            <li><b>Amodei's nuclear-weapons comparison.</b> Davos, 20 January
+              2026, in response to the H200 decision —
+              <a href="https://www.bloomberg.com/news/articles/2026-01-20/anthropic-ceo-says-selling-advanced-ai-chips-to-china-is-crazy">Bloomberg</a>,
+              with <a href="https://www.theregister.com/2026/01/20/anthropic_nvidia_china/">The Register</a>
+              and <a href="https://www.semafor.com/article/01/21/2026/anthropic-china-chip-sales-like-selling-nuclear-weapons-to-nkorea">Semafor</a>
+              carrying the quote.</li>
+
+            <li><b>The Super Micro diversion charges, March 2026.</b>
+              <a href="https://www.cnn.com/2026/03/19/politics/super-micro-computer-founder-charged-ai-chips-china">CNN</a>
+              on the ~$2.5 billion figure and the counts;
+              <a href="https://www.cnbc.com/2026/03/20/super-micro-co-founder-leaves-board.html">CNBC</a>
+              on Liaw leaving the board;
+              <a href="https://www.tomshardware.com/tech-industry/super-micro-co-founder-wally-liaw-pleads-not-guilty-to-nvidia-smuggling-charges">Tom's Hardware</a>
+              on the not-guilty plea. Allegations in an open case; Super Micro
+              was not charged. Reports differ on the dollar amount, with
+              Bloomberg saying only "billions."</li>
+
+            <li><b>The GB300 rack in Shanghai, pledged against a loan.</b>
+              <a href="https://www.bloomberg.com/news/articles/2026-11-27/nvidia-blackwell-chips-turn-up-at-china-site-tied-to-alice-huang">Bloomberg</a>,
+              27 November 2026, from lender filings — the 96 million yuan loan,
+              the serial number matched to a Gigabyte-built NVL72, and the
+              separate GB200 and Hopper pledges at the same site.
+              <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/banned-nvidia-blackwell-ai-racks-surface-in-china-data-center-tied-to-usd14m-loan-and-alleged-spy-alice-huang">Tom's Hardware</a>
+              summarises it. Nothing here establishes how the hardware got
+              there.</li>
+
+            <li><b>Singapore: 18% billed, under 2% shipped.</b> NVIDIA's
+              <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm">FY2025 10-K</a>
+              — $23,684M of $130,497M by customer billing location, with the
+              company's own note that customers centralise invoicing in
+              Singapore and that shipments there were under 2% of revenue. Both
+              figures are the company's, not an estimate. Worth knowing that
+              secondary analysts report NVIDIA later moved to a
+              customer-headquarters basis, which recasts the geography
+              entirely.</li>
+
+            <li><b>The 2026 data centre ballot measures.</b> Ballotpedia's
+              <a href="https://news.ballotpedia.org/2026/11/03/voters-in-ten-states-will-vote-on-data-center-related-ballot-measures-november-3/">preview</a>
+              of the 41 measures across ten states and its
+              <a href="https://news.ballotpedia.org/2026/11/06/voters-favored-limiting-data-center-development-in-40-of-41-local-ballot-measures-on-nov-3/">results piece</a>
+              putting voters on the limiting side in 40 of 41. The 47-and-46
+              annual tally is a third-party count of Ballotpedia's scorecard
+              rather than Ballotpedia's own headline, and it does not reconcile
+              cleanly with the 3 November table.</li>
+
+            <li><b>Anthropic's distillation accusations, February 2026.</b>
+              <a href="https://techstartups.com/2026/02/24/anthropic-accuses-deepseek-moonshot-ai-and-minimax-of-coordinated-distillation-attack-on-claude/">Tech Startups</a>
+              and <a href="https://cointelegraph.com/news/anthropic-faces-industrial-scale-distillation-attacks">Cointelegraph</a>
+              for the ~16 million exchanges, ~24,000 accounts, the per-lab split
+              and Anthropic's own framing linking chip access to distillation
+              scale. Anthropic's allegations; DeepSeek did not confirm them and
+              the others did not comment.</li>
+
+            <li><b>The $40 million, and what it bought.</b>
+              <a href="https://www.washingtonpost.com/technology/2026/11/19/anthropic-gave-40m-an-ai-safety-group-most-candidates-it-backed-won/">Washington Post</a>
+              on the total and the win rate;
+              <a href="https://en.wikipedia.org/wiki/Public_First_Action">Public First Action</a>
+              for the structure. Note the money went to a 501(c)(4) tied to
+              allied super PACs rather than straight into a super PAC, and
+              sources disagree on the timing of the second $20 million.</li>
+
+            <li><b>OpenAI's open-weight models.</b>
+              <a href="https://openai.com/index/introducing-gpt-oss/">OpenAI</a>
+              on gpt-oss-120b and gpt-oss-20b, 5 August 2025, Apache 2.0 — its
+              first open-weight language models since GPT-2.</li>
+
+            <li><b>Anthropic's ~11 GW contracted mix.</b> Contested. A
+              <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262241466-anthropic-ipo-reveals-11gw-compute-footprint-nvidia-accounts-42-tradingkey">TradingKey analysis</a>
+              gives the 4.7 / 4.5 / 1.2 / 0.8 GW split and NVIDIA at ~42%, while
+              <a href="https://news.futunn.com/en/post/1005898651/jensen-huang-makes-a-rare-admission-of-mistake-anthropic-s">Futunn</a>
+              reports ~12.8 GW with NVIDIA nearer 10%. Both are third-party
+              readings and they do not agree; the chart above uses the first.</li>
+
+            <li><b>Why the non-NVIDIA silicon is attractive.</b> SemiAnalysis's
+              <a href="https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential">Trainium3 deep dive</a>,
+              and its reporting that Trainium and TPUs have delivered
+              1.2–2.5× the performance per dollar of NVIDIA GPUs for these
+              workloads.</li>
+
+            <li><b>OpenAI's alternatives: AMD, Broadcom, Cerebras.</b>
+              <a href="https://www.cnbc.com/2026/01/16/openai-chip-deal-with-cerebras-adds-to-roster-of-nvidia-amd-broadcom.html">CNBC</a>
+              on the roster and the AMD warrant;
+              <a href="https://www.networkworld.com/article/4117296/openai-turns-to-cerebras-in-a-mega-deal-to-scale-ai-inference-infrastructure.html">Network World</a>
+              on 750 MW over three years for more than $10 billion;
+              <a href="https://rcrtech.com/semiconductor-news/openai-cerebras-deal/">RCR</a>
+              on the Broadcom chip not being in production as of January.</li>
+
+            <li><b>Two things I could not verify.</b> SemiAnalysis's estimate
+              that more than 90% of OpenAI's compute runs on NVIDIA today — I
+              believe it is theirs and it is widely repeated, but I could not
+              put my hands on the published figure, so the second chart's
+              OpenAI bar should be read as approximate. Likewise the ~2 GW of
+              Amazon Trainium sometimes attributed to OpenAI: I found nothing
+              supporting it and have left it out of the text above.</li>
+          </ul>
+        </div>
+      </details>
+    </li>
+
     <li class="entry-item reveal" data-cat="code">
       <details class="entry-card">
         <summary class="entry">

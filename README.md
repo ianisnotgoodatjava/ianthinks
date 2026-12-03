@@ -85,12 +85,43 @@ update themselves, and a topic with no entries greys its chip out.
   `data-kind` is `line` or `bar`; everything else is optional. It draws in the
   page's ink, reads out values on hover, and is keyboard-navigable with the
   arrow keys. Needs at least two values.
-- `<p class="disclaimer">` for the not-advice line on a stocks entry.
+- `<p class="disclaimer">` for the not-advice line on a stocks entry. Add
+  `is-top` to move it to the head of the piece instead: it loses the italic
+  fine-print look and becomes a bordered note, because a disclaimer the reader
+  is meant to read *first* can't look like something to skip.
 
 ### long pieces
 A piece with sections takes `class="entry-body is-long"` — a wider measure —
 and `<h3>` for each section heading (they get a short rule above them in the
 topic's grey). `<p class="lede">` sets the opening paragraph slightly larger.
+
+A piece can also open with a display title, which is worth it once the entry is
+long enough that the summary row has scrolled out of sight:
+
+```html
+<header class="post-header">
+  <h2>The title again, big</h2>
+  <p class="tagline"><span>Current events</span><span>3 December 2026</span></p>
+</header>
+```
+
+It's an `<h2>`, not an `<h1>`, so the page keeps exactly one `<h1>` (the hero).
+That means `.post-header h2` has to undo the small letterspaced uppercase label
+styling that bare `h2` carries everywhere else — it does, so don't restyle it
+inline.
+
+Sources normally sit after the `.disclaimer`, and the CSS separates them on
+that basis. If the disclaimer has moved to the top, the `Sources` heading
+follows `.dateline` instead, and `.entry-body .dateline + h3` gives it the same
+rule above.
+
+### the routing figure
+The export-controls entry carries `<figure class="route-fig">`, a schematic of
+one sale splitting into a paper trail and a physical shipment. It follows the
+same rule as everything else here: the three kinds of path differ by **dash
+pattern** — solid, long-dash, dotted — not by shade. Below ~560px it scrolls
+sideways rather than shrinking, because at full-page scale the 8–10px labels
+stop being readable. Don't lower `.route-svg`'s `min-width` to make it fit.
 
 ### the CPO diagram
 `index.html` carries one hand-drawn interactive figure, `<figure class="cpo">`,
