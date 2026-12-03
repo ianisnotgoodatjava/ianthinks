@@ -1659,3 +1659,11 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
 }
 .sources li b { color: var(--ink); font-weight: 600; }
 .sources li a { color: var(--accent); text-underline-offset: 2px; }
+
+/* sources sit after the disclaimer, so they need their own separation */
+.entry-body .disclaimer + h3 {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--hairline-2);
+}
+.entry-body .disclaimer + h3::before { display: none; }

@@ -998,60 +998,6 @@
             the right.
           </p>
 
-          <h3>Sources</h3>
-          <p class="sources-note">
-            Where the load-bearing numbers and events in this piece can be checked.
-          </p>
-          <ul class="sources">
-            <li>
-              <b>TSMC PIC capacity — 500 → 10,000 → 15,000 → 25,000 wafers a month.</b>
-              <a href="https://www.trendforce.com/news/2026/07/08/news-tsmc-pic-capacity-seen-surging-to-25k-wafersmonth-by-2028-nvidia-broadcom-eyed-as-early-coupe-customers/">TrendForce, 8 July 2026</a>.
-              Broker and market-intelligence estimates, not a TSMC disclosure.
-            </li>
-            <li>
-              <b>China's indium phosphide export licensing, February 2025.</b>
-              The legal instrument is Decision No. 10 of 2025, covering tungsten,
-              tellurium, bismuth, molybdenum and indium-related items —
-              <a href="https://www.iea.org/policies/26795-decision-to-implement-export-controls-on-tungsten-tellurium-bismuth-molybdenum-and-indium-related-items">IEA policy database</a>.
-              On the licensing delays that followed, and InP wafer prices,
-              <a href="https://www.mining.com/web/chinas-control-over-indium-phosphide-exports-threatens-ai-data-centre-rollout/">Reuters, June 2026</a>.
-            </li>
-            <li>
-              <b>NVIDIA's $2bn into each of Coherent and Lumentum.</b>
-              Announced 2 March 2026 —
-              <a href="https://www.cnbc.com/2026/03/02/nvidia-investment-coherent-lumentum.html">CNBC</a>.
-            </li>
-            <li>
-              <b>Marvell and Celestial AI.</b>
-              Completed 2 February 2026, ~$3.25bn upfront —
-              <a href="https://investor.marvell.com/news-events/press-releases/detail/1005/marvell-completes-acquisition-of-celestial-ai">Marvell</a>.
-            </li>
-            <li>
-              <b>Google's TPU v4, the 3D torus and optical circuit switches.</b>
-              Jouppi et al., ISCA 2023 —
-              <a href="https://arxiv.org/abs/2304.01433">arXiv:2304.01433</a>.
-              The 4×4×4 cube of 64 chips, 64 cubes to a 4,096-chip pod, and the MEMS
-              optical switches at under 5% of system cost are all in the paper.
-            </li>
-            <li>
-              <b>GB300 NVL72 — 72 GPUs and 36 CPUs in a rack.</b>
-              <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">NVIDIA</a>.
-            </li>
-            <li>
-              <b>Rubin Ultra, NVL576 and the Kyber rack.</b>
-              <a href="https://www.datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027/">Data Center Dynamics</a>
-              on the 600kW rack as originally scheduled; the slip out of 2027 is
-              supply-chain reporting rather than anything NVIDIA has confirmed.
-            </li>
-            <li>
-              <b>CPO in production today.</b>
-              Broadcom began shipping Tomahawk 6 — Davisson in October 2025: a 102.4T
-              switch with sixteen 6.4T optical engines in package, built on TSMC COUPE,
-              with the lasers kept outside as field-replaceable ELSFP modules —
-              <a href="https://news.broadcom.com/releases/broadcom-announces-tomahawk-6-davisson-the-industrys-first-102-4-tbps-ethernet-switch-with-co-packaged-optics">Broadcom</a>.
-            </li>
-          </ul>
-
           <p class="dateline">Written 19 September 2026.</p>
           <p class="disclaimer">
             Not investment advice, and not a recommendation to buy or sell anything. I
@@ -1064,6 +1010,97 @@
             in companies mentioned and may change them without updating this page. Do
             your own work.
           </p>
+
+          <h3>Sources</h3>
+          <p class="sources-note">
+            Where the load-bearing numbers and events here can be checked, in
+            roughly the order they come up. Several are broker or market-research
+            estimates rather than company disclosures, and I've said so where that
+            is the case.
+          </p>
+          <ul class="sources">
+            <li><b>GB300 NVL72 — 72 GPUs and 36 CPUs in a rack.</b>
+              <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">NVIDIA</a>.</li>
+
+            <li><b>Rubin Ultra, NVL576 and the Kyber rack.</b>
+              <a href="https://www.datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027/">Data Center Dynamics</a>
+              on the 600kW rack and its original second-half-2027 date. The slip past
+              that is supply-chain reporting, not anything NVIDIA has confirmed.</li>
+
+            <li><b>M9 copper-clad laminate for Rubin.</b> Contested. Taiwan News has
+              <a href="https://www.taiwannews.com.tw/news/6238704">Elite Material's M9 passing NVIDIA certification</a>;
+              Digitimes has
+              <a href="https://www.digitimes.com/news/a20251121PD242/doosan-ccl-nvidia-emc-rubin.html">Doosan taking exclusive Rubin CCL supply after an EMC failure on GB300</a>.
+              Both are secondary reporting and they do not agree.</li>
+
+            <li><b>Google's TPU v4, the 3D torus and optical circuit switches.</b>
+              Jouppi et al., ISCA 2023 —
+              <a href="https://arxiv.org/abs/2304.01433">arXiv:2304.01433</a>. The 4×4×4
+              cube of 64 chips, 64 cubes to a 4,096-chip pod, MEMS switching in
+              milliseconds, and the optics at under 5% of system cost are all in it.</li>
+
+            <li><b>NVIDIA's own co-packaged optics switches.</b> Spectrum-X and Quantum-X
+              Photonics, optical engines on the switch ASIC —
+              <a href="https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories">NVIDIA</a>.
+              The power-per-port and laser-count figures there are the vendor's own.</li>
+
+            <li><b>Broadcom's CPO switch, shipping.</b> Tomahawk 6 — Davisson, 102.4T,
+              sixteen 6.4T optical engines in package on TSMC COUPE, lasers kept outside
+              as field-replaceable ELSFP modules —
+              <a href="https://news.broadcom.com/releases/broadcom-announces-tomahawk-6-davisson-the-industrys-first-102-4-tbps-ethernet-switch-with-co-packaged-optics">Broadcom</a>.</li>
+
+            <li><b>Intel's Optical Compute Interconnect.</b> The OFC demo: 4 Tbps
+              bidirectional, 64 channels at 32 Gbps, up to 100m, co-packaged with a CPU —
+              <a href="https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html">Intel</a>.
+              Intel calls it a prototype.</li>
+
+            <li><b>TSMC PIC capacity — 500 → 10,000 → 15,000 → 25,000 wafers a month.</b>
+              <a href="https://www.trendforce.com/news/2026/07/08/news-tsmc-pic-capacity-seen-surging-to-25k-wafersmonth-by-2028-nvidia-broadcom-eyed-as-early-coupe-customers/">TrendForce</a>.
+              Broker estimates, not a TSMC disclosure.</li>
+
+            <li><b>Silicon photonics passing half the transceiver market.</b>
+              <a href="https://www.trendforce.com/news/2026/08/31/news-tsmc-soic-cowos-drive-50x-compute-by-2029-silicon-photonics-to-top-50-of-transceiver-market-by-2027/">TrendForce</a>,
+              on TSMC's own projection.</li>
+
+            <li><b>NVIDIA's $2bn into each of Coherent and Lumentum.</b> 2 March 2026,
+              $4bn in total, against multi-year purchase commitments —
+              <a href="https://www.cnbc.com/2026/03/02/nvidia-investment-coherent-lumentum.html">CNBC</a>.</li>
+
+            <li><b>Coherent moving InP to 6-inch wafers.</b> Roughly four times the
+              devices per wafer and a claimed 60% die-cost reduction —
+              <a href="https://www.coherent.com/news/blog/indium-phosphide-wafer-fab">Coherent</a>.</li>
+
+            <li><b>China's indium phosphide export licensing.</b> Decision No. 10 of 2025,
+              effective 4 February 2025, covering tungsten, tellurium, bismuth,
+              molybdenum and indium-related items —
+              <a href="https://www.iea.org/policies/26795-decision-to-implement-export-controls-on-tungsten-tellurium-bismuth-molybdenum-and-indium-related-items">IEA policy database</a>.
+              On the licensing delays and what they did to wafer prices,
+              <a href="https://www.mining.com/web/chinas-control-over-indium-phosphide-exports-threatens-ai-data-centre-rollout/">Reuters</a>.</li>
+
+            <li><b>Who makes InP substrates.</b> AXT and Sumitomo together near 80%, JX
+              Advanced Metals around 10%, per
+              <a href="https://www.miningweekly.com/article/chinas-control-over-indium-phosphide-exports-threatens-ai-data-centre-rollout-2026-06-11">Reuters</a>.
+              Other estimates put the split differently; all three sit inside a market
+              the same three names control.</li>
+
+            <li><b>Marvell and Celestial AI.</b> Completed 2 February 2026, about $3.25bn
+              upfront with an earnout on top —
+              <a href="https://investor.marvell.com/news-events/press-releases/detail/1005/marvell-completes-acquisition-of-celestial-ai">Marvell</a>.</li>
+
+            <li><b>InnoLight's position, and its move into silicon photonics.</b>
+              <a href="https://www.techinsights.com/blog/china-zhongji-innolights-dual-surge-accelerating-16t-mass-production-and-5b-ipo-blueprint">TechInsights</a>
+              on the 1.6T ramp; share estimates vary by whether they count revenue,
+              units or a single speed grade.</li>
+
+            <li><b>Light sources, and the packaging problem.</b> A 2026 review covering
+              CW lasers, VCSELs and microLEDs for scale-up, and why CPO packaging is hard —
+              <a href="https://www.mdpi.com/2304-6732/13/12/1103">Photonics 13(12), 1103</a>.</li>
+
+            <li><b>Fibre attach, alignment and thermal stress.</b> Sub-micron alignment
+              held through thermal cycling, expansion mismatch at the fibre interface,
+              and fiber-first versus fiber-last assembly —
+              <a href="https://semiengineering.com/co-packaged-optics-reaches-power-efficiency-tipping-point/">Semiconductor Engineering</a>.</li>
+          </ul>
         </div>
       </details>
     </li>
