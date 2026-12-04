@@ -424,22 +424,6 @@ a:hover {
 }
 
 /* ---------------------------------------------------- prose */
-.intro { max-width: 34rem; }
-.intro p { margin: 0 0 1.25em; }
-.intro p:last-child { margin-bottom: 0; }
-
-.intro > p:first-of-type { font-size: 1.1em; line-height: 1.6; }
-.intro > p:first-of-type::first-letter {
-  float: left;
-  margin: .1em .14em 0 0;
-  font-family: "Fraunces", ui-serif, Georgia, serif;
-  font-size: 3.1em;
-  font-weight: 500;
-  font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 144;
-  line-height: .82;
-  color: var(--accent);
-}
-
 h2 {
   margin: 0 0 1.5rem;
   color: var(--faint);
@@ -895,7 +879,6 @@ footer a:hover { color: var(--accent); }
   .entry { padding: 1.15rem .95rem 1.2rem; }
   .entry-body { padding: 0 .95rem 1.35rem; }
   .entry-arrow { display: none; }
-  .intro > p:first-of-type::first-letter { font-size: 2.8em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
