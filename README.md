@@ -232,6 +232,8 @@ link preview advertised a site that no longer existed.
 
 ## before going public
 - [ ] Register `ianthinks.com` (Cloudflare Registrar, at cost, ~$10/yr)
+- [ ] Set up `Inquiry@ianthinks.com` — `./setup-email-routing.sh`, see **email**
+      below (needs the domain registered first, so it waits on the line above)
 - [ ] Paste real entries into `#feed` (patterns in `_entry-examples.html`)
 - [ ] Delete `<meta name="robots" content="noindex, nofollow">`
 - [ ] Uncomment the canonical/og block in `index.html`
@@ -245,6 +247,37 @@ Cloudflare Pages, free:
 **Keep it private:** Cloudflare Access (Zero Trust) puts a login in front of the
 whole site — free tier, allow-list your own email. Set it up before attaching the
 domain if you want zero public exposure.
+
+## email
+`Inquiry@ianthinks.com` forwards to the Gmail account through Cloudflare Email
+Routing — free, and there is no mailbox to run. `setup-email-routing.sh` does
+the whole setup against the API rather than the dashboard, so it is repeatable
+and the settings are written down somewhere:
+
+```
+export CF_API_TOKEN='...'
+./setup-email-routing.sh
+```
+
+The token is a custom one from the Cloudflare dashboard, scoped to this zone
+and this account, carrying four permissions: Email Routing Addresses Edit,
+Email Routing Rules Edit, Zone Settings Edit, Zone Read. The script reads it
+from the environment and never writes it anywhere.
+
+It takes two passes. The first adds the destination address and enables
+routing, then stops — Cloudflare rejects a forward rule to an address nobody
+has verified yet. Click the link in the verification email that lands in the
+Gmail account, then run it again. Every step checks the current state before it
+acts, so a second run changes nothing that is already done.
+
+It also stops and asks if the zone already carries MX records pointing anywhere
+other than Cloudflare, because enabling Email Routing takes ownership of the
+zone's MX records and would otherwise silently break whatever receives mail for
+the domain today.
+
+Routing is receive-only: mail arrives in Gmail, but replies leave as the Gmail
+address unless Gmail's "Send mail as" is set up with an SMTP relay on top. That
+is a separate job and this script does not do it.
 
 ## notes
 - Type is Fraunces (titles), Newsreader (body) and IBM Plex Mono (labels),
