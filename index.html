@@ -193,6 +193,601 @@
        write the body inside .entry-body, keep newest first. -->
   <ul class="entries" id="feed">
 
+    <li class="entry-item reveal" data-cat="markets">
+      <details class="entry-card">
+        <summary class="entry">
+          <span class="cat c-markets"><i class="dot d-markets"></i>Capital markets</span>
+          <span class="entry-title">What a difficult week for NVIDIA</span>
+          <span class="entry-meta">Dec 2026 &middot; Export controls &middot; 16 min</span>
+          <span class="entry-note">
+            Jensen Huang's Senate testimony went worse than the tech hearings it
+            will be compared to, and the hearing is the smallest of the three
+            things that happened this week. There is also a delayed 10-Q with
+            admitted material weaknesses in internal control, and a review of
+            controlled-product shipments in Taiwan. What was said, what the
+            filings say, and where the damage lands in the supply chain.
+            <b class="entry-hint">Includes the Bloomberg trade-record numbers drawn out, and the ODMs and suppliers most exposed to the Southeast Asia pause.</b>
+          </span>
+          <span class="entry-tags">
+            <span>Senate Banking</span>
+            <span>Material weakness</span>
+            <span>Megaspeed</span>
+            <span>Taiwan ODMs</span>
+            <span>ASIC beneficiaries</span>
+          </span>
+          <span class="entry-arrow" aria-hidden="true">&rarr;</span>
+        </summary>
+        <div class="entry-body is-long">
+
+          <header class="post-header">
+            <h2>What a difficult week for NVIDIA</h2>
+            <p class="tagline">
+              <span>Capital markets</span>
+              <span>6 December 2026</span>
+              <span>16 min</span>
+            </p>
+          </header>
+
+          <p class="lede">
+            What a difficult week for NVIDIA. Jensen Huang's congressional
+            hearings have been brutal. I may have been too young to fully
+            understand the significance of earlier episodes, such as Mark
+            Zuckerberg's 2018 congressional testimony on the Cambridge Analytica
+            scandal, and I wasn't even born yet when Bill Gates appeared before
+            Congress during the Microsoft antitrust hearings in 1998.
+          </p>
+          <p>
+            However, I vividly remember watching TikTok CEO Shou Zi Chew testify
+            in 2023, followed by the 2024 Senate hearing where several major tech
+            CEOs, including Mark Zuckerberg, Linda Yaccarino (X), Evan Spiegel
+            (Snap), and Jason Citron (Discord), were grilled over online child
+            safety.
+          </p>
+          <p>
+            While the public and Wall Street investors generally seemed to think
+            these CEOs had put up a decent defense, with some even producing viral
+            soundbites that became memes ("Senator, we run ads"), the consequences
+            were nevertheless very real. Zuckerberg's Facebook ultimately received
+            a $5 billion FTC fine following the Cambridge Analytica scandal, the
+            largest privacy fine the FTC had ever imposed. TikTok, meanwhile, was
+            forced to divest control of its U.S. operations to a consortium of
+            investors to avoid a nationwide ban. In other words, a hearing that
+            "goes fine" in the moment can still end up costing a company a lot.
+            However, I would not say the same about Jensen Huang's congressional
+            hearing. Compared with the strongman-like figure he has often
+            presented himself as, particularly in his leather jacket and confident
+            public appearances, his performance during this hearing came across as
+            noticeably weaker. I was honestly surprised by how much he struggled to
+            address some of the questions, and the overall impression was not what
+            I had expected. That is the lens I want to use for NVIDIA: first, what
+            happened during the hearing, then what it could mean for the company,
+            its suppliers, and the broader AI supply chain.
+          </p>
+
+          <h3>How we got here</h3>
+          <p>
+            For anyone who hasn't been following closely, the hearing didn't come
+            out of nowhere. In November, NVIDIA's board opened an independent
+            investigation into Huang's relationship with Alice Huang, a former
+            executive at Singapore-based Megaspeed International who U.S.
+            officials reportedly suspect has ties to Chinese intelligence.
+            Megaspeed itself had already been under U.S. scrutiny over whether
+            NVIDIA chips it bought were ending up in China. Huang stepped away,
+            CFO Colette Kress served as interim CEO, and then on November 23,
+            after President Trump publicly said the government had no evidence
+            against him, the board reinstated Huang as CEO.
+          </p>
+          <p>
+            Two days before the public hearing, Huang sat for a closed-door
+            interview with two House committees that reportedly ran close to 12
+            hours. Then on Thursday, December 3, he appeared before the Senate
+            Banking Committee for a hearing titled "Protecting America's AI
+            Advantage: Oversight of U.S. Export Controls." It was his first public
+            testimony since the scandal broke, and it ran livestream for more than
+            three hours, with Republicans and Democrats both going after him.
+          </p>
+
+          <h3>What happened in the hearing</h3>
+          <p>
+            I don't think any of those earlier tech hearings involved the same
+            level of criticism or scrutiny over corporate operations, particularly
+            on a bipartisan level, as what Jensen Huang is experiencing now. To
+            begin with, I often wonder how much of each senator's questioning is
+            actually informed by a deep understanding of the technology and
+            industry they are discussing. AI is an exceptionally complicated and
+            rapidly evolving field, and NVIDIA's business is arguably much less
+            consumer-facing than that of many other technology companies whose
+            CEOs have appeared before Congress. NVIDIA operates primarily behind
+            the scenes, supplying GPUs, networking equipment, and the broader
+            computing infrastructure that makes large-scale AI development
+            possible. Understanding its business therefore requires more than a
+            basic familiarity with AI applications. Some struggled to pronounce
+            NVIDIA correctly, and Senator Elizabeth Warren repeatedly struggled to
+            pronounce Alibaba, which makes me question how deeply some of these
+            lawmakers have familiarized themselves with the companies and
+            industries they are trying to scrutinize. Still, whether their
+            rhetoric is driven by political posturing to appeal to American voters
+            amid growing concerns about AI, AI infrastructure, and data center
+            expansion, or whether they genuinely believe in the national security
+            concerns they are raising, they are clearly taking a critical stance
+            toward China's technological ambitions, and this time the pressure was
+            fully bipartisan. One sign of the level of scrutiny Huang is facing is
+            the movement in Polymarket odds on his potential departure, which
+            surged significantly, by more than 25 points.
+          </p>
+          <p>
+            A number of different points were raised, but the primary focus was on
+            NVIDIA's chip shipments to China and the national security concerns
+            raised by various lawmakers. The biggest headline was that Huang
+            publicly acknowledged, for the first time, that computers containing
+            NVIDIA chips are being smuggled into China, something he had long
+            denied, although he said he did not believe Megaspeed was responsible.
+            Lawmakers also pointed to concrete examples of how NVIDIA technology
+            could end up serving military purposes. One involved Chang Guang
+            Satellite Technology, a Chinese company that developed the Jilin-1
+            satellite constellation. Chinese researchers reportedly used 16 NVIDIA
+            A800 GPUs to train an AI model that analyzed satellite imagery and
+            improved the identification of military targets in remote-sensing
+            images. In September 2024, Iran's Revolutionary Guard reportedly
+            purchased a satellite, TEE-01B, from the Chinese satellite network, and
+            the satellite was said to incorporate NVIDIA-powered technology.
+            Iranian military commanders then used it to monitor American military
+            installations across the Middle East ahead of missile and drone
+            attacks. NVIDIA later said in its defense that the chips were sold back
+            in 2022, when the sale was still legal.
+          </p>
+          <p>
+            Another important part of the hearing was the discussion of Huang's
+            awareness of national security issues and his relationship with Alice
+            Huang. Huang said the relationship began in late 2024 and lasted into
+            2025 or early 2026. Despite the national security concerns surrounding
+            Megaspeed, he continued to engage with her, which raised questions
+            about the nature of their relationship and whether he ever suspected
+            anything about her activities. Under questioning from Warren, he
+            revealed that Alice Huang had even contacted him while she was detained
+            in Singapore, asking whether he knew why she was being held. Huang also
+            said he never received a defensive intelligence briefing about her from
+            the U.S. government. Of course, he vehemently denied that he could be
+            considered a foreign asset.
+          </p>
+          <p>
+            I also want to add some of Bloomberg's reporting on NVIDIA and
+            Megaspeed, because it shows why lawmakers are so focused on this one
+            customer. Although NVIDIA claimed to have placed Megaspeed on its
+            internal block list in June 2025 and prohibited further direct sales to
+            the company, Bloomberg's investigation found that Megaspeed and its
+            affiliated entities had imported at least 136,000 NVIDIA GPUs worth
+            approximately $4.6 billion between 2023 and November 2025, according to
+            Malaysian and Indonesian customs records. More than half of those were
+            Blackwell chips. More notably, in November 2025, several months after
+            NVIDIA's announced cutoff, Megaspeed's Malaysian subsidiary imported
+            another 17,544 GB300 Blackwell chips worth approximately $787 million
+            through an NVIDIA hardware assembly partner. Bloomberg also identified
+            a gap of roughly 50,000 units between the number of chips in trade
+            records and NVIDIA's accounting of hardware sold through its partners,
+            which covers only about 86,000 units.
+          </p>
+
+          <table class="mini">
+            <thead><tr><th>What the records show</th><th>Units</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Imported, 2023 to Nov 2025 (over half Blackwell)</td><td>136,000</td><td>$4.6B</td></tr>
+              <tr><td>GB300s imported Nov 2025, after the June 2025 cutoff</td><td>17,544</td><td>$787M</td></tr>
+              <tr><td>Accounted for by NVIDIA as sold through partners</td><td>86,000</td><td>&mdash;</td></tr>
+              <tr><td>Unexplained gap</td><td>50,000</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+
+          <p>
+            To be fair, Bloomberg also said it found no evidence that Megaspeed's
+            chips were actually diverted to China, and Megaspeed has denied
+            wrongdoing. But a 50,000-unit gap is exactly the kind of number that
+            makes lawmakers ask whether NVIDIA really knows where its products go.
+          </p>
+          <p>
+            There were also questions about NVIDIA's corporate culture, Huang's
+            other business interests and affiliations, and whether figures such as
+            President Trump or Commerce Secretary Howard Lutnick had any
+            involvement in or influence over his personal and professional
+            relationships. Huang said Trump never discussed the allegations against
+            Alice Huang with him.
+          </p>
+          <p>
+            Another notable moment came when Senator Elizabeth Warren pointed out
+            an apparent contradiction in Huang's statements. She referenced an
+            interview from August in which Huang claimed he knew where NVIDIA's
+            chips were going in China. During this hearing, however, his responses
+            suggested otherwise, prompting Warren to question the gap between his
+            public remarks and his testimony before Congress. Her criticism
+            centered on whether Huang was being transparent about NVIDIA's
+            knowledge of its customers and the ultimate destinations of its chips,
+            particularly given the national security implications of advanced
+            semiconductors potentially reaching Chinese military or surveillance
+            applications.
+          </p>
+          <p>
+            A lot of Huang's answers seemed to come down to "I don't know" or "I
+            don't recall." Senator John Kennedy had the most memorable response to
+            this. After asking whether anyone had vetted Alice Huang and hearing
+            Huang say he didn't know, Kennedy asked if he really expected the
+            committee to believe he was that naive, and then whether he thought
+            Elvis was still alive. The room laughed. Senator Catherine Cortez Masto
+            put it more bluntly, saying she couldn't tell whether it was willful
+            blindness or plain incompetence. Whether he genuinely did not know is
+            something we can each draw our own conclusions about. However, I
+            believe it was probably the best answer he could give. It allowed him
+            to avoid misleading Congress while also keeping him from making
+            statements that could put himself or the company in a more difficult
+            position.
+          </p>
+          <p>
+            In my view, the congressional hearing was pretty awful overall. Still,
+            I believe Huang had to answer "I don't know" for the reasons I laid out
+            in the previous paragraph.
+          </p>
+          <p>
+            Another point worth bringing up is that NVIDIA's general counsel, Tim
+            Teter, appeared to be more forthcoming than Huang. Teter gave his own
+            closed-door testimony to House lawmakers, and several of them,
+            including Republican Rep. John Moolenaar and Democratic Rep. Gregory
+            Meeks, said his account contradicted Huang's on key points: the
+            company's compliance practices, chip shipments to China, and safeguards
+            against restricted end users. For example, Teter discussed Alice
+            Huang's request for a government-relations position at NVIDIA in China,
+            explaining that she had asked Jensen Huang for the job during his trip
+            to China with President Trump's delegation. Teter also said he had
+            strongly advised against hiring her. Huang had not mentioned this in his
+            own House testimony, which Meeks called unbelievable. Teter's testimony
+            also raised questions about who was actually responsible for overseeing
+            NVIDIA's export-control compliance, because Huang had previously
+            identified Teter as the person in charge, while Teter's own account
+            suggested that no single person ran it.
+          </p>
+          <p>
+            On the government side, the picture has been somewhat more positive for
+            NVIDIA. Attorney General Todd Blanche has called NVIDIA a "good
+            corporate citizen," and he reportedly told the President and Vice
+            President that he had no evidence Huang posed a national security risk.
+            In remarks reported this week, he also said NVIDIA is not the target of
+            any Justice Department investigation into illegal chip sales. However,
+            this should not be read as a formal clearance of every aspect of the
+            company's conduct. Blanche repeatedly declined to say whether the
+            Justice Department ever actually investigated Huang, the probes into
+            Megaspeed and Super Micro are still open, and officials have said that
+            conclusions could change as those cases continue. There have also been
+            rumors that Trump has become less supportive of Huang since the
+            hearing, although those reports should be kept separate from the
+            administration's public statements.
+          </p>
+
+          <h3>Why this is bigger than one hearing</h3>
+          <p>
+            Regardless of how one views these developments, it is increasingly
+            clear that NVIDIA is no longer simply a chipmaker, or even just the
+            king of the AI industry. The company has become a central force in
+            shaping the development of AI infrastructure, influencing server
+            architecture, determining hardware configurations, and allocating
+            critical computing supply across the industry. Its influence and
+            technological capabilities extend well beyond semiconductors, making
+            NVIDIA an increasingly central player in the strategic rivalry between
+            the United States and China. That is also why the problems raised in
+            the hearing don't stay in Washington. They show up in NVIDIA's own
+            filings and, from there, in its supply chain.
+          </p>
+          <p>
+            While the congressional hearing has captured most of the attention,
+            another development worth watching is NVIDIA's delayed Form 10-Q filing
+            for the fiscal third quarter ended October 25, 2026. NVIDIA reported
+            that quarter's results on November 17 but held back the 10-Q, which it
+            normally files the same day. On December 3, 2026, after discussions with
+            the audit committee, NVIDIA concluded that it had material weaknesses in
+            its internal control over financial reporting. In plain terms,
+            information about certain relationships was not reaching the people
+            responsible for financial reporting, and the company said senior
+            management had failed to set an appropriate "tone at the top." This
+            prompted management to withdraw its previous sign-offs on internal
+            controls and disclosure controls, including PwC's report on internal
+            controls in the fiscal 2026 Form 10-K. NVIDIA maintained that its
+            previously issued financial statements did not contain any material
+            misstatements. The company submitted a late-filing notice on Friday,
+            December 4, invoking the five-calendar-day SEC extension, which puts its
+            expected filing date around Wednesday, December 9. This would be the
+            first time NVIDIA has delayed such a filing since 2006. The market
+            noticed: NVIDIA's stock fell almost 8% on December 4, closing at
+            $138.81.
+          </p>
+          <p>
+            The internal-control issues are particularly concerning because they
+            extend beyond accounting and financial reporting to questions about
+            corporate governance and executive conduct. The board's investigation
+            has reportedly expanded to include Ajay K. Puri, NVIDIA's former
+            Executive Vice President of Worldwide Field Operations. Puri had an
+            undisclosed, multi-year relationship with Cenly Chen, a former senior
+            sales executive at Super Micro Computer, whom he later married in March
+            2026. This relationship is especially noteworthy given that Super Micro
+            was competing for scarce NVIDIA chip allocations during the period in
+            question. The board's investigation is also examining Jensen Huang's
+            relationships with employees and with a former executive associated with
+            Megaspeed. Taken together, these matters raise broader questions about
+            potential conflicts of interest, internal oversight, and the extent to
+            which NVIDIA's corporate culture and executive relationships may have
+            influenced business decisions. According to NVIDIA's own filing, they are
+            also a big part of why the 10-Q is late.
+          </p>
+          <p>
+            The most significant concern emerging from NVIDIA's latest regulatory
+            filing is arguably its review of shipments of controlled products in
+            Taiwan. In its December 4 filing, NVIDIA disclosed that it was
+            re-evaluating certain shipments to determine whether they complied with
+            U.S. export regulations and to assess any related accounting, financial
+            reporting, and internal control implications. Allegations and
+            investigations have raised questions about whether NVIDIA and Super
+            Micro Computer personnel may have been involved in facilitating
+            shipments of restricted products to China. There have also been reports
+            of NVIDIA servers and other AI infrastructure assembled by Taiwanese
+            ODMs and OEMs reaching Chinese customers through third countries,
+            particularly Malaysia and other Southeast Asian markets. One example
+            involved a server rack manufactured by Gigabyte that was reportedly
+            shipped to a Malaysian customer before later appearing in documentation
+            associated with a data center in Shanghai. Gigabyte maintained that the
+            shipment was made with the appropriate Taiwanese export license and
+            complied with applicable requirements.
+          </p>
+          <p>
+            NVIDIA's reported $30.3 billion in revenue from Taiwan-headquartered
+            customers during the fiscal third quarter, roughly 26.2% of its record
+            $115.8 billion in quarterly revenue (up 103% from a year earlier), adds
+            another dimension to the issue. However, this figure should not be read
+            as $30.3 billion worth of products being shipped to or used in Taiwan.
+            Rather, it reflects where NVIDIA's direct customers are headquartered,
+            and many of them are manufacturers and technology companies serving end
+            customers elsewhere. This raises several important questions. First, how
+            effectively can NVIDIA track and verify the ultimate destinations of
+            products moving through its extensive network of Taiwanese manufacturing
+            partners and regional intermediaries? Second, could increased scrutiny
+            of end-user destinations lead to changes in the company's revenue
+            recognition or accounting practices? And more importantly, could tighter
+            export controls and stricter oversight of shipments ultimately limit
+            NVIDIA's ability to fulfill orders from Taiwan-headquartered customers,
+            resulting in lower reported sales and revenue?
+          </p>
+
+          <h3>What it means for the supply chain</h3>
+          <p>
+            This is where the story moves from governance to real orders. On
+            November 16, the Commerce Department issued a rule, effective November
+            19, requiring a U.S. license to ship advanced AI chips to Indonesia,
+            Malaysia, Singapore, Thailand, and Brazil, which it treats as
+            higher-risk destinations for diversion. About a week later, NVIDIA
+            reportedly told its manufacturing partners, including Dell and Super
+            Micro, to pause AI server shipments to the four Southeast Asian
+            countries.
+          </p>
+          <p>
+            That is where the reports of an "eight-week shipment pause" came from,
+            but I think the news was somewhat overstated. According to Nikkei Asia,
+            customers in these markets now need an independent accounting firm to
+            certify that their funding and corporate structure have no links to
+            Chinese companies, and that approval process typically takes eight weeks
+            or longer. So it is less a blanket eight-week freeze and more a
+            temporary pause and review of shipments to specific destinations where
+            there are concerns that finished products may ultimately be redirected
+            to China. Shipments to other markets, particularly U.S. cloud service
+            providers (CSPs), are reportedly continuing as normal.
+          </p>
+          <p>
+            All ODMs and OEMs will feel some impact, but it is likely to be
+            concentrated among manufacturers with greater exposure to shipments
+            headed to these countries. Super Micro Computer (SMCI) could face the
+            greatest disruption, since it is both a named partner in the shipment
+            pause and part of the ongoing federal investigations.
+            <!-- TK - the draft had a company name here that didn't survive
+                 transcription ("[Within coil?]"). Restore this sentence once the
+                 name is confirmed, rather than guessing at it:
+                 "____ could also face a decent amount of disruption, but it is
+                 less concentrated on NVIDIA products, and the impact on other
+                 manufacturers may be more limited." -->
+            Gigabyte Technology (2376.TW) and ASUSTeK Computer (2357.TW) also
+            warrant particular attention, as they reportedly hold the largest
+            inventory positions among the manufacturers under review, which could
+            leave them more exposed to prolonged shipment delays. Notably, Quanta
+            Computer (2382.TW) is the only company among the ten major ODMs and OEMs
+            listed with positive free cash flow, potentially putting it in a stronger
+            financial position to weather the disruption.
+          </p>
+          <p>
+            Importantly, this does not necessarily mean a production halt, but
+            rather a potential delay in shipments and, consequently, in revenue
+            recognition. However, if these orders are pushed beyond January and
+            cannot be fulfilled within NVIDIA's fiscal fourth quarter, the company's
+            guidance of $130 billion in revenue for the quarter (plus or minus 3%)
+            could become harder to hit. That guidance already assumes no China data
+            center compute revenue, so any shortfall from Southeast Asia would come
+            straight out of business NVIDIA was counting on.
+          </p>
+          <p>
+            Companies with significant revenue exposure to NVIDIA could also feel
+            the impact of these shipment restrictions. To name a few, Asia Vital
+            Components (3017.TW), which makes thermal and cooling components; King
+            Slide Works (2059.TW), which makes server rail kits; Kinsus Interconnect
+            Technology (3189.TW) and Ibiden (4062.T), which make the IC substrates
+            these chips sit on; and Fabrinet (FN) and Coherent (COHR), which supply
+            optical components and transceivers, are worth watching. These suppliers
+            have substantial exposure to NVIDIA's supply chain and have benefited
+            from the company's growing demand for AI infrastructure, particularly as
+            NVIDIA has effectively set the industry standard for AI computing
+            platforms. Any disruption to NVIDIA's shipments or delays in data center
+            deployments could therefore have downstream effects on their orders,
+            revenue, and near-term growth prospects.
+          </p>
+          <p>
+            While these developments could hurt NVIDIA in the near term, some of the
+            biggest beneficiaries may ultimately be companies involved in custom
+            ASIC development and alternative AI chip supply chains. If NVIDIA scales
+            back production or faces prolonged shipment restrictions, competitors
+            such as AMD and custom ASIC suppliers could gain access to additional
+            TSMC capacity, although this would depend on available wafer and advanced
+            packaging capacity.
+          </p>
+          <p>
+            I remain particularly constructive on TSMC given its leading position in
+            foundry services and advanced packaging. Its manufacturing capabilities
+            and technological expertise make it an indispensable partner to virtually
+            every major chip designer, with few viable alternatives in the near term.
+            Whether demand goes to NVIDIA GPUs or to custom chips, most of it still
+            ends up at TSMC. These restrictions could also push CSPs to accelerate
+            the development of their own chips. As companies such as Google, Amazon,
+            and Microsoft increasingly develop their own AI accelerators, the
+            industry could gradually move toward a more diversified computing
+            landscape, with greater competition between GPUs and application-specific
+            integrated circuits (ASICs). The ASIC companies I see as the primary
+            beneficiaries are Broadcom, MediaTek, Alchip, GUC, and Marvell, as they
+            help CSPs design and develop custom chips. However, Marvell could also
+            face some downside given its exposure to NVIDIA. Beyond chip designers,
+            several supply chain companies, including Corning (optical fiber and
+            glass), Ajinomoto (2802.T) (ABF film, a key material in chip substrates),
+            Celestica (CLS) (servers and networking hardware), ASE Technology Holding
+            (3711.TW) (packaging and testing), and Delta Electronics (2308.TW) (power
+            and cooling), could also benefit. These companies have less direct
+            exposure to NVIDIA, potentially giving them greater flexibility to benefit
+            from broader growth in AI infrastructure investment.
+          </p>
+
+          <h3>Where this leaves NVIDIA</h3>
+          <p>
+            In short, the congressional hearing does not reflect particularly well
+            on NVIDIA, and the company will likely face some form of punishment or
+            added regulatory scrutiny. Washington is not done: the Senate Banking
+            Committee has already voted to subpoena the Commerce Secretary if he
+            does not show up for a public hearing scheduled for December 17, and
+            NVIDIA still has to file its delayed 10-Q and fix the control weaknesses
+            it disclosed. However, the bigger question is whether Jensen Huang's
+            dominance and NVIDIA's influence will eventually begin to fade. Over the
+            past five years, particularly since ChatGPT's debut, Jensen has become
+            something of a father figure to the AI industry. I believe there is a
+            meaningful possibility that, under pressure from both the government and
+            industry alliances, NVIDIA's influence and revenue growth could
+            eventually begin to moderate.
+          </p>
+
+          <p class="dateline">Written 6 December 2026.</p>
+          <p class="disclaimer">
+            Not investment advice, and not a recommendation to buy or sell anything.
+            I am not a licensed advisor. This is a working note put together from
+            public reporting, company disclosures and third-party estimates, and a
+            good deal of it describes open investigations and unproven allegations
+            rather than findings. Shipment pauses, licence requirements and filing
+            dates are all moving while I write, and figures attributed to customs
+            records or to analysts are estimates rather than company disclosures. I
+            may hold positions in companies mentioned and may change them without
+            updating this page. Do your own work.
+          </p>
+
+          <h3>Sources</h3>
+          <p class="sources-note">
+            Where the load-bearing numbers and events here come from, in roughly the
+            order they come up. Link targets are still to be added &mdash; this list
+            names the documents and reports themselves so each claim can be traced.
+          </p>
+          <ul class="sources">
+            <li><b>The hearing itself.</b> Senate Banking Committee, "Protecting
+              America's AI Advantage: Oversight of U.S. Export Controls," Thursday 3
+              December 2026, livestreamed and running more than three hours. The
+              closed-door House interview two days earlier, reported at close to 12
+              hours, is secondary reporting rather than a published transcript.</li>
+
+            <li><b>The resignation, the interim CEO and the reinstatement.</b>
+              NVIDIA's own releases and 8-Ks from November 2026, with Colette Kress
+              as interim CEO and the board reinstating Huang on 23 November.
+              Covered at the time in the earlier piece on this page.</li>
+
+            <li><b>Bloomberg on Megaspeed.</b> The 136,000 GPUs / $4.6 billion
+              2023&ndash;November 2025 total, the 17,544 GB300s worth about $787
+              million imported in November 2025, and the roughly 50,000-unit gap
+              against the ~86,000 units NVIDIA accounts for through its partners,
+              all from Malaysian and Indonesian customs records. Bloomberg says it
+              found no evidence the chips reached China, and Megaspeed denies
+              wrongdoing.</li>
+
+            <li><b>The military end-use examples.</b> Chang Guang Satellite
+              Technology and the Jilin-1 constellation, the 16 A800 GPUs used to
+              train a remote-sensing target-identification model, and the TEE-01B
+              satellite reportedly bought by Iran's Revolutionary Guard in September
+              2024. Raised by lawmakers in the hearing; NVIDIA's response is that
+              the chips were sold in 2022, when the sale was legal.</li>
+
+            <li><b>Teter's contradicting account.</b> Statements from Rep. John
+              Moolenaar and Rep. Gregory Meeks after the general counsel's
+              closed-door House testimony, including the government-relations job
+              request and Teter's advice against hiring her. Characterisations by
+              the members, not a transcript.</li>
+
+            <li><b>Blanche's remarks.</b> The "good corporate citizen" line and the
+              statement that NVIDIA is not a target of a Justice Department
+              investigation into illegal chip sales, reported this week. He declined
+              to say whether Huang was ever investigated, and the Megaspeed and
+              Super Micro probes remain open.</li>
+
+            <li><b>The delayed 10-Q and the material weaknesses.</b> NVIDIA's
+              filings of 3 and 4 December 2026 for the fiscal third quarter ended 25
+              October 2026: the material-weakness conclusion, the "tone at the top"
+              language, the withdrawal of prior internal-control and
+              disclosure-control sign-offs including PwC's FY2026 report, the
+              Taiwan controlled-shipment review, and the Form 12b-25 late-filing
+              notice invoking the five-day extension. Results themselves were
+              reported 17 November.</li>
+
+            <li><b>Taiwan revenue.</b> $30.3 billion from Taiwan-headquartered
+              customers, about 26.2% of $115.8 billion in quarterly revenue, up 103%
+              year on year &mdash; NVIDIA's own reporting, on a customer-headquarters
+              basis rather than a shipping-destination basis.</li>
+
+            <li><b>The Puri strand.</b> Reporting that the board's investigation
+              expanded to Ajay K. Puri, former EVP of Worldwide Field Operations, and
+              his undisclosed relationship with Cenly Chen, formerly of Super Micro,
+              whom he married in March 2026. Reporting, not a company disclosure.</li>
+
+            <li><b>The Gigabyte rack.</b> A rack shipped to a Malaysian customer and
+              later appearing in documentation tied to a Shanghai data centre.
+              Gigabyte says the shipment carried the appropriate Taiwanese export
+              licence.</li>
+
+            <li><b>The Commerce rule and the shipment pause.</b> The 16 November
+              2026 rule, effective 19 November, adding a U.S. licence requirement
+              for advanced AI chips to Indonesia, Malaysia, Singapore, Thailand and
+              Brazil; and reporting about a week later that NVIDIA asked partners
+              including Dell and Super Micro to pause AI server shipments to the
+              four Southeast Asian countries.</li>
+
+            <li><b>The "eight weeks."</b> Nikkei Asia on the new requirement that
+              customers in those markets obtain certification from an independent
+              accounting firm that their funding and corporate structure have no
+              Chinese links, a process that typically runs eight weeks or longer.
+              That is where the "eight-week pause" framing came from; it is not a
+              blanket freeze.</li>
+
+            <li><b>Q4 guidance.</b> NVIDIA's $130 billion revenue guidance, plus or
+              minus 3%, which already assumes no China data centre compute
+              revenue.</li>
+
+            <li><b>The share price.</b> A fall of almost 8% on 4 December 2026 to a
+              $138.81 close.</li>
+
+            <li><b>The Polymarket move.</b> A rise of more than 25 points in the
+              odds on Huang's departure. A prediction market, not a forecast I am
+              endorsing &mdash; it is in here as a measure of attention.</li>
+
+            <li><b>Free cash flow among the ODMs and OEMs.</b> Quanta Computer as
+              the only one of the ten listed with positive free cash flow, and
+              Gigabyte and ASUSTeK as holding the largest inventory positions among
+              the manufacturers under review. Third-party screen rather than a
+              company disclosure; worth re-checking against the latest filings
+              before leaning on it.</li>
+          </ul>
+        </div>
+      </details>
+    </li>
+
     <li class="entry-item reveal" data-cat="current">
       <details class="entry-card">
         <summary class="entry">
