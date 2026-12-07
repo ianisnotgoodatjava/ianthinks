@@ -1699,12 +1699,7 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
    Two paths out of one sale. The three kinds of path differ by dash pattern,
    not by shade, because two greys would be no help to anyone who cannot
    separate them. */
-.portrait {
-  margin: 2rem auto;
-  max-width: 21rem;
-}
 .still { margin: 2rem 0; }
-.portrait img,
 .still img {
   display: block;
   width: 100%;
