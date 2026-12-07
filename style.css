@@ -1703,7 +1703,9 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
   margin: 2rem auto;
   max-width: 21rem;
 }
-.portrait img {
+.still { margin: 2rem 0; }
+.portrait img,
+.still img {
   display: block;
   width: 100%;
   height: auto;
