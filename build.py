@@ -7,9 +7,9 @@ someone, email, or drop into a host that takes one document.
 
     python3 build.py
 
-The CSS, the JS and any local <img> are inlined; the webfont <link>s stay
-external (nothing else reaches the network). Everything else about the page
-is untouched.
+The CSS, the JS and any local image or clip are inlined; the webfont
+<link>s stay external (nothing else reaches the network). Everything else
+about the page is untouched.
 
 The checks at the bottom are the point: a previous hand-made dist/page.html
 had lost its doctype and <meta charset>, so it rendered in quirks mode as
@@ -37,15 +37,20 @@ def read(name):
         return fh.read()
 
 
-IMG_SRC = re.compile(r'src="(?!https?:|data:)([^"]+\.(?:jpg|jpeg|png|gif|svg|webp))"')
+MEDIA_SRC = re.compile(
+    r'src="(?!https?:|data:)([^"]+\.(?:jpg|jpeg|png|gif|svg|webp|webm|mp4|ogg|ogv|mp3))"')
 
 
 def inline_images(html):
-    """Turn local <img src="assets/x.jpg"> into data URIs.
+    """Turn local <img>/<source> src attributes into data URIs.
 
     Without this the bundle is no longer one self-contained file — it would
-    reference images that are not next to it, and the line this script prints
+    reference files that are not next to it, and the line this script prints
     about having no local dependencies would be a lie.
+
+    Video makes the bundle big: a few megabytes of webm becomes a third more
+    than that as base64. That is the honest cost of "one file", and a large
+    bundle is still better than one that silently plays nothing.
     """
     missing = []
 
@@ -60,7 +65,7 @@ def inline_images(html):
             data = base64.b64encode(fh.read()).decode("ascii")
         return 'src="data:%s;base64,%s"' % (kind, data)
 
-    return IMG_SRC.sub(sub, html), missing
+    return MEDIA_SRC.sub(sub, html), missing
 
 
 def main():
@@ -106,9 +111,9 @@ def main():
     if re.search(r'(?<!:)//[^\s"\']*\.css', html):
         problems.append("stylesheet link survived inlining")
     for rel in missing_images:
-        problems.append("image not found, so the bundle would be broken: %s" % rel)
-    if IMG_SRC.search(html):
-        problems.append("a local image is still linked instead of inlined")
+        problems.append("file not found, so the bundle would be broken: %s" % rel)
+    if MEDIA_SRC.search(html):
+        problems.append("a local image or clip is still linked instead of inlined")
 
     if problems:
         sys.exit("build: refusing to write a broken bundle:\n  - " +

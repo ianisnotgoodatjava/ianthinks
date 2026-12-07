@@ -48,8 +48,10 @@
 
   --grain: .035;
 
-  /* photographs: greyscale already, so only the level changes with theme */
-  --photo: none;
+  /* photographs and clips: the page has two colours, so these get none
+     either. Stills are already grey on disk; video is not, so the token
+     carries grayscale and stays a valid filter list in both themes. */
+  --photo: grayscale(1);
 
   --ease:   cubic-bezier(.22, .78, .28, 1);
 
@@ -91,7 +93,7 @@
     --grain: .05;
 
     /* a print on black paper: pull the whites back so it sits in the page */
-    --photo: brightness(.82) contrast(1.04);
+    --photo: grayscale(1) brightness(.82) contrast(1.04);
   }
 }
 
@@ -126,7 +128,7 @@
   --grain: .05;
 
   /* a print on black paper: pull the whites back so it sits in the page */
-  --photo: brightness(.82) contrast(1.04);
+  --photo: grayscale(1) brightness(.82) contrast(1.04);
 }
 
 /* ---------------------------------------------------- base */
@@ -1700,6 +1702,16 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
    not by shade, because two greys would be no help to anyone who cannot
    separate them. */
 .still { margin: 2rem 0; }
+.clip  { margin: 2rem 0; }
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  filter: var(--photo);
+}
 .still img {
   display: block;
   width: 100%;
