@@ -7,8 +7,9 @@ someone, email, or drop into a host that takes one document.
 
     python3 build.py
 
-The CSS and JS are inlined; the webfont <link>s stay external (nothing else
-reaches the network). Everything else about the page is untouched.
+The CSS, the JS and any local <img> are inlined; the webfont <link>s stay
+external (nothing else reaches the network). Everything else about the page
+is untouched.
 
 The checks at the bottom are the point: a previous hand-made dist/page.html
 had lost its doctype and <meta charset>, so it rendered in quirks mode as
@@ -16,7 +17,9 @@ windows-1252 and showed "Â·" in the footer. The build now refuses to write a
 file with that kind of damage instead of emitting it quietly.
 """
 
+import base64
 import io
+import mimetypes
 import os
 import re
 import sys
@@ -32,6 +35,32 @@ BANNER = ("<!-- Built by build.py from index.html + style.css + app.js.\n"
 def read(name):
     with io.open(os.path.join(HERE, name), encoding="utf-8") as fh:
         return fh.read()
+
+
+IMG_SRC = re.compile(r'src="(?!https?:|data:)([^"]+\.(?:jpg|jpeg|png|gif|svg|webp))"')
+
+
+def inline_images(html):
+    """Turn local <img src="assets/x.jpg"> into data URIs.
+
+    Without this the bundle is no longer one self-contained file — it would
+    reference images that are not next to it, and the line this script prints
+    about having no local dependencies would be a lie.
+    """
+    missing = []
+
+    def sub(m):
+        rel = m.group(1)
+        path = os.path.join(HERE, rel)
+        if not os.path.isfile(path):
+            missing.append(rel)
+            return m.group(0)
+        kind = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        with open(path, "rb") as fh:
+            data = base64.b64encode(fh.read()).decode("ascii")
+        return 'src="data:%s;base64,%s"' % (kind, data)
+
+    return IMG_SRC.sub(sub, html), missing
 
 
 def main():
@@ -55,6 +84,7 @@ def main():
 
     html = html.replace(link, "<style>\n" + css.strip() + "\n</style>", 1)
     html = html.replace(script, "<script>\n" + js.strip() + "\n</script>", 1)
+    html, missing_images = inline_images(html)
     html = html.replace("<!doctype html>", "<!doctype html>\n" + BANNER.rstrip(), 1)
 
     # --- refuse to ship a broken document ------------------------------------
@@ -75,6 +105,10 @@ def main():
         problems.append("a source file is still linked instead of inlined")
     if re.search(r'(?<!:)//[^\s"\']*\.css', html):
         problems.append("stylesheet link survived inlining")
+    for rel in missing_images:
+        problems.append("image not found, so the bundle would be broken: %s" % rel)
+    if IMG_SRC.search(html):
+        problems.append("a local image is still linked instead of inlined")
 
     if problems:
         sys.exit("build: refusing to write a broken bundle:\n  - " +

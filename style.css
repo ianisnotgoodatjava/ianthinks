@@ -48,6 +48,9 @@
 
   --grain: .035;
 
+  /* photographs: greyscale already, so only the level changes with theme */
+  --photo: none;
+
   --ease:   cubic-bezier(.22, .78, .28, 1);
 
   --measure: 42rem;
@@ -86,6 +89,9 @@
                 0 40px 70px -44px rgba(0, 0, 0, 1);
 
     --grain: .05;
+
+    /* a print on black paper: pull the whites back so it sits in the page */
+    --photo: brightness(.82) contrast(1.04);
   }
 }
 
@@ -118,6 +124,9 @@
               0 40px 70px -44px rgba(0, 0, 0, 1);
 
   --grain: .05;
+
+  /* a print on black paper: pull the whites back so it sits in the page */
+  --photo: brightness(.82) contrast(1.04);
 }
 
 /* ---------------------------------------------------- base */
@@ -1690,6 +1699,19 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
    Two paths out of one sale. The three kinds of path differ by dash pattern,
    not by shade, because two greys would be no help to anyone who cannot
    separate them. */
+.portrait {
+  margin: 2rem auto;
+  max-width: 21rem;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  border: 1px solid var(--hairline);
+  filter: var(--photo);
+}
+
 .route-fig { margin: 2rem 0; }
 .route-scroll {
   overflow-x: auto;
@@ -1765,5 +1787,21 @@ th[aria-sort="descending"] .th-sort { color: var(--ink); }
   fill: none;
   stroke: var(--hairline-2);
   stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* timeline marks: a filled disc is something that happened, a ring is
+   something still ahead — the difference is shape, not shade */
+.rt-spine {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.rt-node { fill: var(--ink); }
+.rt-node-open {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
