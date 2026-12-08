@@ -5,7 +5,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------------------------------------------- theme toggle
-     Dark is the default. Cycles dark → light → auto; "auto" follows
+     Light is the default. Cycles light → dark → auto; "auto" follows
      the OS setting. Stored per-browser; private mode can throw. */
   var root = document.documentElement;
   var btn = document.getElementById('theme-toggle');
@@ -19,10 +19,10 @@
   }
 
   if (btn) {
-    paint(read('theme') || 'dark');
+    paint(read('theme') || 'light');
     btn.addEventListener('click', function () {
-      var now = read('theme') || 'dark';
-      var next = now === 'dark' ? 'light' : now === 'light' ? 'auto' : 'dark';
+      var now = read('theme') || 'light';
+      var next = now === 'light' ? 'dark' : now === 'dark' ? 'auto' : 'light';
       if (next === 'auto') { delete root.dataset.theme; }
       else { root.dataset.theme = next; }
       store('theme', next);
