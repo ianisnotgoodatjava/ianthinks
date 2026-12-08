@@ -369,10 +369,7 @@
   /* ---------------------------------------------------- command palette */
   if (index.length) {
     var trigger = el('button', 'search-btn',
-      '<svg viewBox="0 0 16 16" aria-hidden="true" class="search-ico">' +
-      '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 L14 14"/></svg>' +
-      '<span class="search-label">Search</span>' +
-      '<kbd class="search-kbd">' + (/Mac|iP/.test(navigator.platform) ? '⌘K' : 'Ctrl K') + '</kbd>');
+      '<span class="search-label">Search</span>');
     trigger.type = 'button';
     trigger.setAttribute('aria-label', 'Search entries');
 
@@ -422,7 +419,6 @@
         li.setAttribute('aria-selected', 'false');
         li.dataset.cat = rec.key;
         li.innerHTML =
-          '<i class="dot d-' + esc(rec.key) + '"></i>' +
           '<span class="hit-main">' +
             '<span class="hit-title">' + mark(rec.title, terms) + '</span>' +
             '<span class="hit-note">' + mark(rec.note || rec.cat, terms) + '</span>' +

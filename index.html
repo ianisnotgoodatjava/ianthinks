@@ -33,159 +33,28 @@
 </script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
 <div class="wrap">
 
   <div class="topbar" id="topbar">
     <a class="mark" href="#top">Ian</a>
     <button id="theme-toggle" class="icon-btn" type="button"
             aria-label="Switch colour theme" title="Switch colour theme">
-      <span class="theme-icon" aria-hidden="true"></span>
       <span class="theme-label">Auto</span>
     </button>
   </div>
 
-  <div class="hero" id="hero">
-    <svg viewBox="0 0 800 400" role="img" aria-label="An instrument face: a fine dot grid behind concentric hairline rings with a tick bezel, a lit core, and a masthead rule.">
-      <defs>
-        <pattern id="dots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="1" cy="1" r=".8" class="h-dot"/>
-        </pattern>
-        <!-- the grid is densest at the top and gone before the wordmark -->
-        <linearGradient id="dotfade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0"    stop-color="#ffffff" stop-opacity=".8"/>
-          <stop offset="0.5"  stop-color="#ffffff" stop-opacity=".3"/>
-          <stop offset="0.74" stop-color="#ffffff" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="dotmask">
-          <rect x="0" y="0" width="800" height="400" fill="url(#dotfade)"/>
-        </mask>
-        <!-- just enough light behind the core to lift it off flat black -->
-        <radialGradient id="corelight">
-          <stop offset="0"   stop-color="#ffffff" stop-opacity=".16"/>
-          <stop offset="0.45" stop-color="#ffffff" stop-opacity=".05"/>
-          <stop offset="1"   stop-color="#ffffff" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
+  <header class="masthead" id="hero">
+    <h1>Ian</h1>
+    <p class="masthead-sub">What happened, what it's worth, and what I built.</p>
+  </header>
 
-      <rect class="h-bg" x="0" y="0" width="800" height="400"/>
-      <rect x="0" y="0" width="800" height="400" fill="url(#dots)" mask="url(#dotmask)"/>
-
-      <g transform="translate(548 146)">
-        <circle r="200" fill="url(#corelight)"/>
-
-        <circle r="214" class="h-ring r-7"/>
-        <circle r="170" class="h-ring r-6"/>
-        <circle r="142" class="h-ring r-5 h-dash"/>
-        <circle r="118" class="h-ring r-4"/>
-        <circle r="78"  class="h-ring r-3 h-dash-fine"/>
-        <circle r="46"  class="h-ring r-2"/>
-
-        <g class="h-bezel">
-        <line x1="0.00" y1="-118.00" x2="0.00" y2="-127.00" class="h-tick h-tick-long"/>
-        <line x1="10.28" y1="-117.55" x2="10.63" y2="-121.54" class="h-tick"/>
-        <line x1="20.49" y1="-116.21" x2="21.19" y2="-120.15" class="h-tick"/>
-        <line x1="30.54" y1="-113.98" x2="32.87" y2="-122.67" class="h-tick h-tick-long"/>
-        <line x1="40.36" y1="-110.88" x2="41.73" y2="-114.64" class="h-tick"/>
-        <line x1="49.87" y1="-106.94" x2="51.56" y2="-110.57" class="h-tick"/>
-        <line x1="59.00" y1="-102.19" x2="63.50" y2="-109.99" class="h-tick h-tick-long"/>
-        <line x1="67.68" y1="-96.66" x2="69.98" y2="-99.94" class="h-tick"/>
-        <line x1="75.85" y1="-90.39" x2="78.42" y2="-93.46" class="h-tick"/>
-        <line x1="83.44" y1="-83.44" x2="89.80" y2="-89.80" class="h-tick h-tick-long"/>
-        <line x1="90.39" y1="-75.85" x2="93.46" y2="-78.42" class="h-tick"/>
-        <line x1="96.66" y1="-67.68" x2="99.94" y2="-69.98" class="h-tick"/>
-        <line x1="102.19" y1="-59.00" x2="109.99" y2="-63.50" class="h-tick h-tick-long"/>
-        <line x1="106.94" y1="-49.87" x2="110.57" y2="-51.56" class="h-tick"/>
-        <line x1="110.88" y1="-40.36" x2="114.64" y2="-41.73" class="h-tick"/>
-        <line x1="113.98" y1="-30.54" x2="122.67" y2="-32.87" class="h-tick h-tick-long"/>
-        <line x1="116.21" y1="-20.49" x2="120.15" y2="-21.19" class="h-tick"/>
-        <line x1="117.55" y1="-10.28" x2="121.54" y2="-10.63" class="h-tick"/>
-        <line x1="118.00" y1="0.00" x2="127.00" y2="0.00" class="h-tick h-tick-long"/>
-        <line x1="117.55" y1="10.28" x2="121.54" y2="10.63" class="h-tick"/>
-        <line x1="116.21" y1="20.49" x2="120.15" y2="21.19" class="h-tick"/>
-        <line x1="113.98" y1="30.54" x2="122.67" y2="32.87" class="h-tick h-tick-long"/>
-        <line x1="110.88" y1="40.36" x2="114.64" y2="41.73" class="h-tick"/>
-        <line x1="106.94" y1="49.87" x2="110.57" y2="51.56" class="h-tick"/>
-        <line x1="102.19" y1="59.00" x2="109.99" y2="63.50" class="h-tick h-tick-long"/>
-        <line x1="96.66" y1="67.68" x2="99.94" y2="69.98" class="h-tick"/>
-        <line x1="90.39" y1="75.85" x2="93.46" y2="78.42" class="h-tick"/>
-        <line x1="83.44" y1="83.44" x2="89.80" y2="89.80" class="h-tick h-tick-long"/>
-        <line x1="75.85" y1="90.39" x2="78.42" y2="93.46" class="h-tick"/>
-        <line x1="67.68" y1="96.66" x2="69.98" y2="99.94" class="h-tick"/>
-        <line x1="59.00" y1="102.19" x2="63.50" y2="109.99" class="h-tick h-tick-long"/>
-        <line x1="49.87" y1="106.94" x2="51.56" y2="110.57" class="h-tick"/>
-        <line x1="40.36" y1="110.88" x2="41.73" y2="114.64" class="h-tick"/>
-        <line x1="30.54" y1="113.98" x2="32.87" y2="122.67" class="h-tick h-tick-long"/>
-        <line x1="20.49" y1="116.21" x2="21.19" y2="120.15" class="h-tick"/>
-        <line x1="10.28" y1="117.55" x2="10.63" y2="121.54" class="h-tick"/>
-        <line x1="0.00" y1="118.00" x2="0.00" y2="127.00" class="h-tick h-tick-long"/>
-        <line x1="-10.28" y1="117.55" x2="-10.63" y2="121.54" class="h-tick"/>
-        <line x1="-20.49" y1="116.21" x2="-21.19" y2="120.15" class="h-tick"/>
-        <line x1="-30.54" y1="113.98" x2="-32.87" y2="122.67" class="h-tick h-tick-long"/>
-        <line x1="-40.36" y1="110.88" x2="-41.73" y2="114.64" class="h-tick"/>
-        <line x1="-49.87" y1="106.94" x2="-51.56" y2="110.57" class="h-tick"/>
-        <line x1="-59.00" y1="102.19" x2="-63.50" y2="109.99" class="h-tick h-tick-long"/>
-        <line x1="-67.68" y1="96.66" x2="-69.98" y2="99.94" class="h-tick"/>
-        <line x1="-75.85" y1="90.39" x2="-78.42" y2="93.46" class="h-tick"/>
-        <line x1="-83.44" y1="83.44" x2="-89.80" y2="89.80" class="h-tick h-tick-long"/>
-        <line x1="-90.39" y1="75.85" x2="-93.46" y2="78.42" class="h-tick"/>
-        <line x1="-96.66" y1="67.68" x2="-99.94" y2="69.98" class="h-tick"/>
-        <line x1="-102.19" y1="59.00" x2="-109.99" y2="63.50" class="h-tick h-tick-long"/>
-        <line x1="-106.94" y1="49.87" x2="-110.57" y2="51.56" class="h-tick"/>
-        <line x1="-110.88" y1="40.36" x2="-114.64" y2="41.73" class="h-tick"/>
-        <line x1="-113.98" y1="30.54" x2="-122.67" y2="32.87" class="h-tick h-tick-long"/>
-        <line x1="-116.21" y1="20.49" x2="-120.15" y2="21.19" class="h-tick"/>
-        <line x1="-117.55" y1="10.28" x2="-121.54" y2="10.63" class="h-tick"/>
-        <line x1="-118.00" y1="0.00" x2="-127.00" y2="0.00" class="h-tick h-tick-long"/>
-        <line x1="-117.55" y1="-10.28" x2="-121.54" y2="-10.63" class="h-tick"/>
-        <line x1="-116.21" y1="-20.49" x2="-120.15" y2="-21.19" class="h-tick"/>
-        <line x1="-113.98" y1="-30.54" x2="-122.67" y2="-32.87" class="h-tick h-tick-long"/>
-        <line x1="-110.88" y1="-40.36" x2="-114.64" y2="-41.73" class="h-tick"/>
-        <line x1="-106.94" y1="-49.87" x2="-110.57" y2="-51.56" class="h-tick"/>
-        <line x1="-102.19" y1="-59.00" x2="-109.99" y2="-63.50" class="h-tick h-tick-long"/>
-        <line x1="-96.66" y1="-67.68" x2="-99.94" y2="-69.98" class="h-tick"/>
-        <line x1="-90.39" y1="-75.85" x2="-93.46" y2="-78.42" class="h-tick"/>
-        <line x1="-83.44" y1="-83.44" x2="-89.80" y2="-89.80" class="h-tick h-tick-long"/>
-        <line x1="-75.85" y1="-90.39" x2="-78.42" y2="-93.46" class="h-tick"/>
-        <line x1="-67.68" y1="-96.66" x2="-69.98" y2="-99.94" class="h-tick"/>
-        <line x1="-59.00" y1="-102.19" x2="-63.50" y2="-109.99" class="h-tick h-tick-long"/>
-        <line x1="-49.87" y1="-106.94" x2="-51.56" y2="-110.57" class="h-tick"/>
-        <line x1="-40.36" y1="-110.88" x2="-41.73" y2="-114.64" class="h-tick"/>
-        <line x1="-30.54" y1="-113.98" x2="-32.87" y2="-122.67" class="h-tick h-tick-long"/>
-        <line x1="-20.49" y1="-116.21" x2="-21.19" y2="-120.15" class="h-tick"/>
-        <line x1="-10.28" y1="-117.55" x2="-10.63" y2="-121.54" class="h-tick"/>
-        </g>
-
-        <circle r="46" class="h-ping"/>
-        <circle r="21" class="h-ring h-collar"/>
-        <circle r="9"  class="h-core"/>
-      </g>
-
-      <g class="h-marks">
-        <path d="M125 92 h14 M132 85 v14" class="h-cross"/>
-        <path d="M710 300 h12 M716 294 v12" class="h-cross"/>
-        <path d="M245 196 h10 M250 191 v10" class="h-cross"/>
-      </g>
-
-      <g class="h-rules">
-        <line x1="548" y1="0" x2="548" y2="400" class="h-rule h-faint"/>
-      </g>
-    </svg>
-
-    <div class="hero-text">
-      <h1>Ian</h1>
-      <p class="tagline"><span>What happened</span><span>What it's worth</span><span>What I built</span></p>
-    </div>
-  </div>
-
-  <p class="section-rule">Entries</p>
 
   <nav class="filters" aria-label="Filter by topic">
     <button class="chip is-active" data-filter="all" aria-pressed="true"><span>Everything</span><span class="count" aria-hidden="true"></span></button>
-    <button class="chip" data-filter="current" aria-pressed="false"><i class="dot d-current"></i><span>Current events</span><span class="count" aria-hidden="true"></span></button>
-    <button class="chip" data-filter="markets" aria-pressed="false"><i class="dot d-markets"></i><span>Capital markets</span><span class="count" aria-hidden="true"></span></button>
-    <button class="chip" data-filter="code" aria-pressed="false"><i class="dot d-code"></i><span>Code</span><span class="count" aria-hidden="true"></span></button>
-    <button class="chip" data-filter="misc" aria-pressed="false"><i class="dot d-misc"></i><span>Miscellaneous</span><span class="count" aria-hidden="true"></span></button>
+    <button class="chip" data-filter="current" aria-pressed="false"><span>Current events</span><span class="count" aria-hidden="true"></span></button>
+    <button class="chip" data-filter="markets" aria-pressed="false"><span>Capital markets</span><span class="count" aria-hidden="true"></span></button>
+    <button class="chip" data-filter="code" aria-pressed="false"><span>Code</span><span class="count" aria-hidden="true"></span></button>
+    <button class="chip" data-filter="misc" aria-pressed="false"><span>Miscellaneous</span><span class="count" aria-hidden="true"></span></button>
   </nav>
   <p class="sr-only" role="status" aria-live="polite" id="filter-status"></p>
 
@@ -196,7 +65,7 @@
     <li class="entry-item reveal" data-cat="markets">
       <details class="entry-card">
         <summary class="entry">
-          <span class="cat c-markets"><i class="dot d-markets"></i>Capital markets</span>
+          <span class="cat c-markets">Capital markets</span>
           <span class="entry-title">NVIDIA's week: the hearing, the 10-Q, the supply chain</span>
           <span class="entry-meta">Dec 2026 &middot; Export controls &middot; 16 min</span>
           <span class="entry-note">
@@ -215,7 +84,6 @@
             <span>Taiwan ODMs</span>
             <span>ASIC beneficiaries</span>
           </span>
-          <span class="entry-arrow" aria-hidden="true">&rarr;</span>
         </summary>
         <div class="entry-body is-long">
 
@@ -887,7 +755,7 @@
     <li class="entry-item reveal" data-cat="current">
       <details class="entry-card">
         <summary class="entry">
-          <span class="cat c-current"><i class="dot d-current"></i>Current events</span>
+          <span class="cat c-current">Current events</span>
           <span class="entry-title">Who benefits most from Jensen Huang's ouster? (Now reinstated)</span>
           <span class="entry-meta">Nov 2026 · Export controls · 12 min</span>
           <span class="entry-note">
@@ -906,7 +774,6 @@
             <span>Distillation</span>
             <span>Compute mix</span>
           </span>
-          <span class="entry-arrow" aria-hidden="true">→</span>
         </summary>
         <div class="entry-body is-long">
 
@@ -1438,7 +1305,7 @@
     <li class="entry-item reveal" data-cat="code">
       <details class="entry-card">
         <summary class="entry">
-          <span class="cat c-code"><i class="dot d-code"></i>Code</span>
+          <span class="cat c-code">Code</span>
           <span class="entry-title">jobagent — a job search that keeps its own books</span>
           <span class="entry-meta">2026 · Python</span>
           <span class="entry-note">
@@ -1451,7 +1318,6 @@
           <span class="entry-tags">
             <span>Python</span><span>Gmail API</span><span>scikit-learn</span><span>agents</span><span>MCP</span>
           </span>
-          <span class="entry-arrow" aria-hidden="true">→</span>
         </summary>
 
         <div class="entry-body is-long">
@@ -1587,7 +1453,7 @@
     <li class="entry-item reveal" data-cat="markets">
       <details class="entry-card">
         <summary class="entry">
-          <span class="cat c-markets"><i class="dot d-markets"></i>Capital markets</span>
+          <span class="cat c-markets">Capital markets</span>
           <span class="entry-title">CPO analysis</span>
           <span class="entry-meta">Sep 2026 · Optical networking · 18 min</span>
           <span class="entry-note">
@@ -1606,7 +1472,6 @@
             <span>InP supply</span>
             <span>Cost · capacity · yield</span>
           </span>
-          <span class="entry-arrow" aria-hidden="true">→</span>
         </summary>
         <div class="entry-body is-long">
           <p class="lede">
@@ -2423,15 +2288,15 @@
     <h2>What goes here</h2>
     <ul class="coming-list">
       <li>
-        <span class="cat c-current"><i class="dot d-current"></i>Current events</span>
+        <span class="cat c-current">Current events</span>
         <p>What happened, and why the obvious read is usually wrong.</p>
       </li>
       <li>
-        <span class="cat c-markets"><i class="dot d-markets"></i>Capital markets</span>
+        <span class="cat c-markets">Capital markets</span>
         <p>What the price implies, and which assumption I'd take the other side of.</p>
       </li>
       <li>
-        <span class="cat c-code"><i class="dot d-code"></i>Code</span>
+        <span class="cat c-code">Code</span>
         <p>Things I built, and what broke along the way.</p>
       </li>
     </ul>
